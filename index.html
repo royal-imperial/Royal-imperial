@@ -360,7 +360,7 @@
             </nav>
         </header>
 
-        <!-- BANNIÈRE DE BLOCAGE / RÉVOCATION (SI COMPTE SUSPENDU OU BLOQUÉ PAR L'ADMIN) -->
+        <!-- BANNIÈRE DE BLOCAGE / RÉVOCATION -->
         <div id="accountBlockedOverlay" class="hidden max-w-4xl w-full mx-auto px-4 pt-4">
             <div class="rounded-2xl bg-rose-950/90 border-2 border-rose-500 p-5 space-y-2 text-xs shadow-2xl">
                 <div class="flex items-center space-x-2.5 text-rose-300 font-display font-black text-sm uppercase">
@@ -368,7 +368,7 @@
                     <span>Compte Restreint / Bloqué par l'Administration</span>
                 </div>
                 <p id="blockedReasonDisplay" class="text-slate-200 leading-relaxed">
-                    Votre compte fait l'objet d'une mesure de sécurité ou de révocation. Contactez le support administratif (+229 64 17 76 10) pour vérification.
+                    Votre compte fait l'objet d'une mesure de sécurité ou de révocation. Contactez le support (+229 64 17 76 10) pour vérification.
                 </p>
                 <p id="blockedMetaDisplay" class="text-[11px] font-mono text-rose-300/80"></p>
             </div>
@@ -383,7 +383,7 @@
                 <!-- VUE 1 : LOBBY -->
                 <div id="lobbyView" class="space-y-5">
 
-                    <!-- 1. BONUS DE BIENVENUE (3 COFFRETS ALÉATOIRES PAR UTILISATEUR) -->
+                    <!-- 1. BONUS DE BIENVENUE -->
                     <div id="bonusDrawSection" class="rounded-2xl bg-gradient-to-r from-amber-950/90 via-slate-900 to-amber-950/90 border-2 border-amber-400/50 p-4 sm:p-5 relative overflow-hidden shadow-[0_0_35px_rgba(245,158,11,0.2)]">
                         <div class="absolute -right-10 -top-10 w-36 h-36 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -401,7 +401,6 @@
                             </span>
                         </div>
 
-                        <!-- 3 Coffrets mystères -->
                         <div id="bonusGiftsGrid" class="grid grid-cols-3 gap-2.5 sm:gap-4">
                             <button type="button" onclick="openBonusGift(0)" id="bonusGiftCard-0"
                                 class="bg-slate-950/90 hover:bg-slate-900 border-2 border-amber-400/50 hover:border-amber-300 rounded-2xl p-3 flex flex-col items-center justify-center text-center space-y-1.5 transition shadow-lg">
@@ -424,7 +423,7 @@
                         </div>
                     </div>
 
-                    <!-- 2. PORTAIL D'ACTIVATION DU COMPTE ($5.00 / 3 000 FCFA) - AFFICHÉ SI NON ACTIVÉ -->
+                    <!-- 2. PORTAIL D'ACTIVATION DU COMPTE -->
                     <div id="accountActivationBanner" class="rounded-2xl bg-rose-950/50 border-2 border-rose-500/50 p-5 space-y-4">
                         <div class="flex items-start space-x-3">
                             <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl flex-shrink-0">
@@ -437,7 +436,7 @@
                                 </p>
                             </div>
                         </div>
-                        <form onsubmit="processAccountActivation(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+                        <form onsubmit="processAccountActivation(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
                             <select id="activationCountry" onchange="updateCountryOperators('activation')" class="p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
                                 <option value="CI">Côte d'Ivoire (+225)</option>
                                 <option value="CM">Cameroun (+237)</option>
@@ -455,9 +454,6 @@
                             </select>
                             <input type="tel" id="activationPhoneInput" required placeholder="Numéro Mobile Money"
                                 class="p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-amber-400">
-                            <select id="activationChannel" class="p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-emerald-300 font-semibold focus:outline-none focus:border-amber-400">
-                                <option value="whatsapp">WhatsApp Admin</option>
-                            </select>
                             <button type="submit"
                                 class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-yellow-400 text-slate-950 font-display font-black text-xs uppercase tracking-wider shadow-lg transition">
                                 Valider Activation
@@ -465,7 +461,7 @@
                         </form>
                     </div>
 
-                    <!-- 3. PROPOSITION DE STATUT (CLASSIQUE vs VIP À $83.33 / 50 000 FCFA) - AFFICHÉE APRÈS 1ER DÉPÔT ET 1ÈRE DEMANDE DE RETRAIT -->
+                    <!-- 3. PROPOSITION DE STATUT (CLASSIQUE vs VIP) -->
                     <div id="vipUpgradeSection" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 via-amber-950/30 to-slate-900 border border-amber-500/40 p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center space-x-2.5">
@@ -488,14 +484,7 @@
                         </div>
 
                         <div id="vipOptionsCollapsibleBody" class="pt-2 border-t border-slate-800/80 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                <span class="text-slate-400">Canal de validation auprès de l'administrateur :</span>
-                                <select id="vipUpgradeChannel" class="bg-slate-950 border border-amber-500/30 rounded-xl px-3 py-1.5 text-xs text-amber-300 font-bold focus:outline-none">
-                                    <option value="whatsapp">WhatsApp (+229 64 17 76 10)</option>
-                                </select>
-                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                <!-- Carte Statut Classique -->
                                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
                                     <div class="flex items-center justify-between">
                                         <strong class="text-slate-200 font-display">Joueur Classique</strong>
@@ -507,7 +496,6 @@
                                     </ul>
                                 </div>
 
-                                <!-- Carte Statut VIP -->
                                 <div class="bg-amber-500/10 border border-amber-400/50 rounded-xl p-3.5 space-y-2">
                                     <div class="flex items-center justify-between">
                                         <strong class="text-amber-300 font-display">Membre VIP Élite</strong>
@@ -526,7 +514,7 @@
                         </div>
                     </div>
 
-                    <!-- 4. BARRE DE PROGRESSION DE DÉBLOCAGE DU BONUS (5% VIP / 15% CLASSIQUE OU 10 FILLEULS ACTIFS) -->
+                    <!-- 4. BARRE DE PROGRESSION DE DÉBLOCAGE DU BONUS -->
                     <div id="bonusUnlockProgressCard" class="hidden rounded-2xl bg-slate-950/90 border border-emerald-500/30 p-4 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                             <span class="font-bold text-emerald-300 flex items-center">
@@ -561,11 +549,9 @@
                     </div>
 
                     <!-- Grille des 10 Jeux -->
-                    <div id="gamesCatalogGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-                        <!-- Généré dynamiquement par JavaScript -->
-                    </div>
+                    <div id="gamesCatalogGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
 
-                    <!-- CARROUSEL VERTICAL RÉALISTE DES 200 DERNIERS GAGNANTS EN DIRECT -->
+                    <!-- CARROUSEL VERTICAL DES 200 DERNIERS GAGNANTS EN DIRECT -->
                     <div class="bg-slate-950/90 border border-amber-500/25 rounded-2xl p-4 space-y-3 shadow-inner">
                         <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
                             <div class="flex items-center space-x-2">
@@ -576,16 +562,12 @@
                                 200 gagnants actifs
                             </span>
                         </div>
-                        <div id="verticalWinnersCarousel" class="h-44 overflow-hidden relative space-y-2">
-                            <!-- Carrousel vertical alimenté aléatoirement parmi 200 profils -->
-                        </div>
+                        <div id="verticalWinnersCarousel" class="h-44 overflow-hidden relative space-y-2"></div>
                     </div>
                 </div>
 
                 <!-- VUE 2 : ARÈNE DU JEU SÉLECTIONNÉ -->
                 <div id="activeGameView" class="hidden flex-col justify-between h-full space-y-4">
-                    
-                    <!-- Barre supérieure du jeu actif avec bouton Retour -->
                     <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
                         <button onclick="showLobby()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-arrow-left"></i>
@@ -597,7 +579,7 @@
                         </div>
                     </div>
 
-                    <!-- DIFFUSION LIVE EN DIRECT DANS L'ARÈNE DU JEU SÉLECTIONNÉ -->
+                    <!-- DIFFUSION LIVE EN DIRECT -->
                     <div class="bg-slate-950/95 border border-amber-500/30 rounded-2xl p-3 space-y-2 shadow-inner">
                         <div class="flex items-center justify-between text-[10px]">
                             <div class="flex items-center space-x-1.5 font-bold uppercase tracking-wider text-rose-400">
@@ -621,7 +603,6 @@
 
                     <!-- CONTENEUR DYNAMIQUE DES 10 JEUX -->
                     <div class="flex-grow flex flex-col items-center justify-center py-2">
-
                         <!-- JEU 1 : ROUE IMPÉRIALE -->
                         <div id="gamePanel-wheel" class="game-panel w-full flex flex-col items-center space-y-4">
                             <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
@@ -778,10 +759,9 @@
                             <div id="kenoGrid" class="grid grid-cols-5 gap-1.5 bg-slate-950 p-3 rounded-2xl border border-slate-800"></div>
                             <button onclick="playKeno()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-display font-black text-xs uppercase">Lancer le Tirage Keno</button>
                         </div>
-
                     </div>
 
-                    <!-- SÉLECTEUR DE MISE PARTAGÉ POUR LES 10 JEUX -->
+                    <!-- SÉLECTEUR DE MISE PARTAGÉ -->
                     <div class="w-full max-w-md mx-auto space-y-2.5 pt-3 border-t border-slate-800">
                         <div class="flex items-center justify-between text-xs">
                             <span class="text-slate-400 font-medium">Mise par partie :</span>
@@ -799,7 +779,7 @@
                 </div>
             </section>
 
-            <!-- SECTION 2 : DÉPÔT (MINIMUM $8.33 / 5 000 FCFA) -->
+            <!-- SECTION 2 : DÉPÔT -->
             <section id="section-deposit" class="main-section hidden max-w-lg mx-auto">
                 <div class="glass-panel rounded-3xl p-6 space-y-5 border border-emerald-500/30">
                     <div class="flex items-center space-x-3 border-b border-slate-800 pb-4">
@@ -837,18 +817,10 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="text-xs font-semibold text-slate-300 block mb-1.5">Numéro de compte / Téléphone :</label>
-                                <input type="text" id="depositAccountNumber" required value=""
-                                    class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-emerald-400">
-                            </div>
-                            <div>
-                                <label class="text-xs font-semibold text-slate-300 block mb-1.5">Envoyer la demande à l'Admin via :</label>
-                                <select id="depositChannel" class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-emerald-300 font-bold focus:outline-none focus:border-emerald-400">
-                                    <option value="whatsapp">WhatsApp (+229 64 17 76 10)</option>
-                                </select>
-                            </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300 block mb-1.5">Numéro de compte / Téléphone :</label>
+                            <input type="text" id="depositAccountNumber" required value=""
+                                class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-emerald-400">
                         </div>
 
                         <div>
@@ -872,7 +844,7 @@
                 </div>
             </section>
 
-            <!-- SECTION 3 : RETRAIT (DÉLAI 24H CLASSIQUE VS AUTOMATIQUE QUELQUES MINUTES VIP) -->
+            <!-- SECTION 3 : RETRAIT -->
             <section id="section-withdraw" class="main-section hidden max-w-lg mx-auto">
                 <div class="glass-panel rounded-3xl p-6 space-y-5 border border-amber-500/30">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -891,13 +863,11 @@
                         </div>
                     </div>
 
-                    <!-- Règle de délai dynamique selon statut Classique (24h) ou VIP (Automatique quelques minutes) -->
                     <div id="withdrawProcessingRuleBanner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3.5 flex items-start space-x-2.5 text-xs text-amber-200">
                         <i class="fa-solid fa-hourglass-half text-amber-400 text-sm mt-0.5 flex-shrink-0"></i>
                         <span id="withdrawRuleText">Statut Classique : chaque demande de retrait est traitée dans un délai minimum de <strong>24 heures</strong>.</span>
                     </div>
 
-                    <!-- Rappel des conditions de retrait (Dépôt min 5 000 FCFA + Objectif jeu OU 10 filleuls actifs) -->
                     <div id="withdrawConditionsCard" class="hidden bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-200 space-y-1">
                         <div class="font-bold text-amber-300 flex items-center">
                             <i class="fa-solid fa-shield-check mr-2 text-emerald-400"></i> Conditions de Retrait :
@@ -908,7 +878,6 @@
                         </p>
                     </div>
 
-                    <!-- SÉLECTION DU OU DES COMPTES À DÉBITER -->
                     <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Comptes à débiter :</span>
@@ -965,18 +934,10 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="text-xs font-semibold text-slate-300 block mb-1.5">Numéro destinataire :</label>
-                                <input type="text" id="withdrawAccountNumber" required value=""
-                                    class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-amber-400">
-                            </div>
-                            <div>
-                                <label class="text-xs font-semibold text-slate-300 block mb-1.5">Notifier l'Admin via :</label>
-                                <select id="withdrawChannel" class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-amber-300 font-bold focus:outline-none focus:border-amber-400">
-                                    <option value="whatsapp">WhatsApp (+229 64 17 76 10)</option>
-                                </select>
-                            </div>
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300 block mb-1.5">Numéro destinataire :</label>
+                            <input type="text" id="withdrawAccountNumber" required value=""
+                                class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-amber-400">
                         </div>
 
                         <div>
@@ -987,13 +948,13 @@
 
                         <button type="submit"
                             class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-display font-black text-xs uppercase tracking-wider shadow-lg transition">
-                            Confirmer le Retrait & Notifier Admin
+                            Confirmer le Retrait
                         </button>
                     </form>
                 </div>
             </section>
 
-            <!-- SECTION 4 : PARRAINAGE MULTI-NIVEAUX (10% / 5% / 2% APRÈS 1ER DÉPÔT) -->
+            <!-- SECTION 4 : PARRAINAGE MULTI-NIVEAUX -->
             <section id="section-referral" class="main-section hidden max-w-2xl mx-auto space-y-5">
                 <div class="glass-panel rounded-3xl p-6 space-y-5 border border-purple-500/30">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -1011,7 +972,6 @@
                         </span>
                     </div>
 
-                    <!-- Grille des 3 Niveaux de Commission -->
                     <div class="grid grid-cols-3 gap-2.5 text-center">
                         <div class="bg-slate-950/90 border border-amber-500/30 rounded-2xl p-3">
                             <span class="text-[10px] text-slate-400 block">Niveau 1 (Direct)</span>
@@ -1030,7 +990,6 @@
                         </div>
                     </div>
 
-                    <!-- Objectif alternatif gratuit : 10 filleuls actifs -->
                     <div class="bg-purple-950/35 border border-purple-500/35 rounded-2xl p-4 space-y-2 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="font-bold text-purple-300">
@@ -1046,7 +1005,6 @@
                         </p>
                     </div>
 
-                    <!-- ÉTAT VERROUILLÉ (TANT QUE LE 1ER DÉPÔT N'EST PAS EFFECTUÉ) -->
                     <div id="referralLockedView" class="bg-rose-950/40 border border-rose-500/40 rounded-2xl p-5 text-center space-y-3">
                         <i class="fa-solid fa-lock text-3xl text-rose-400"></i>
                         <h3 class="font-display font-bold text-sm text-white">Parrainage réservé aux membres actifs</h3>
@@ -1059,7 +1017,6 @@
                         </button>
                     </div>
 
-                    <!-- ÉTAT DÉBLOQUÉ (APRÈS LE 1ER DÉPÔT) -->
                     <div id="referralUnlockedView" class="hidden space-y-4">
                         <div class="bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1096,17 +1053,13 @@
                             </div>
                         </div>
 
-                        <div id="referralNetworkList" class="space-y-2 max-h-60 overflow-y-auto">
-                            <!-- Liste des filleuls et commissions -->
-                        </div>
+                        <div id="referralNetworkList" class="space-y-2 max-h-60 overflow-y-auto"></div>
                     </div>
                 </div>
             </section>
 
             <!-- SECTION 5 : PROFIL, TABLEAU DE BORD & HISTORIQUE -->
             <section id="section-profile" class="main-section hidden space-y-5">
-
-                <!-- CARTE 1 : FICHE JOUEUR & STATISTIQUES -->
                 <div class="glass-panel rounded-3xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                         <div class="flex items-center space-x-3">
@@ -1130,7 +1083,6 @@
                         </button>
                     </div>
 
-                    <!-- Raccourci Options de Statut & Guide FAQ dans le Profil -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <button id="profileFaqShortcutBtn" type="button" onclick="openFaqModal()"
                             class="hidden w-full py-2.5 px-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold flex items-center justify-between transition">
@@ -1159,7 +1111,6 @@
                         </div>
                     </div>
 
-                    <!-- Indicateurs de performance -->
                     <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
                         <div class="bg-slate-950/90 border border-slate-800/90 rounded-2xl p-3">
                             <span class="text-[10px] text-slate-400 block">Parties Jouées</span>
@@ -1176,7 +1127,6 @@
                     </div>
                 </div>
 
-                <!-- CARTE 2 : JOURNAL DES OPÉRATIONS -->
                 <div class="glass-panel rounded-3xl p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                         <div class="flex items-center space-x-2">
@@ -1188,7 +1138,6 @@
                         </span>
                     </div>
 
-                    <!-- Onglets de filtrage -->
                     <div class="grid grid-cols-3 gap-1.5 bg-slate-950/90 p-1.5 rounded-2xl border border-slate-800 text-[11px] font-semibold">
                         <button onclick="filterHistory('game')" id="filter-game" class="filter-btn py-2 px-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition">
                             Parties & Gains
@@ -1242,7 +1191,6 @@
     <!-- MODAL : FAQ COMPLÈTE & GUIDE DES 10 JEUX -->
     <div id="faqModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col border border-amber-500/40 overflow-hidden">
-            <!-- En-tête FAQ -->
             <div class="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
                 <div class="flex items-center space-x-2.5">
                     <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-base">
@@ -1258,7 +1206,6 @@
                 </button>
             </div>
 
-            <!-- Onglets FAQ : Fonctionnement Général vs Guide des 10 Jeux -->
             <div class="px-5 pt-3 bg-slate-950/40">
                 <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs font-bold">
                     <button type="button" onclick="switchFaqTab('general')" id="faqTab-general"
@@ -1272,73 +1219,59 @@
                 </div>
             </div>
 
-            <!-- Contenu défilant de la FAQ -->
             <div class="p-5 overflow-y-auto space-y-3 text-xs leading-relaxed">
-                <!-- ONGLET 1 : FONCTIONNEMENT DE L'APPLICATION -->
                 <div id="faqContent-general" class="space-y-3">
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-amber-300">1. Comment fonctionne le Bonus de Bienvenue et son retrait ?</h4>
                         <p class="text-slate-300">Dès votre inscription, vous pouvez ouvrir l'un des 3 coffrets de bienvenue sans paiement préalable. Si vous remportez une dotation, elle est créditée sur votre <strong>Cagnotte Bonus</strong>. Après votre dépôt obligatoire minimum de <strong>$8.33 (5 000 FCFA)</strong>, le retrait de votre Cagnotte Bonus se débloque soit en atteignant l'objectif en jeu (<strong>15%</strong> en Classique ou <strong>5%</strong> en VIP), soit gratuitement en parrainant <strong>10 filleuls directs actifs</strong>.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-amber-300">2. Quelle est la différence entre Joueur Classique et Membre VIP ?</h4>
                         <p class="text-slate-300">Après l'activation de votre compte, votre premier dépôt et votre première demande de retrait, vous pouvez consulter les options de statut : le <strong>Joueur Classique</strong> bénéficie de retraits traités sous <strong>24 heures minimum</strong> avec un objectif de déblocage bonus de <strong>15%</strong>. La migration <strong>VIP Élite ($83.33 / 50 000 FCFA)</strong> réduit cet objectif à <strong>5% seulement</strong> et active les retraits <strong>automatiques en quelques minutes</strong>.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-amber-300">3. Comment fonctionne le dépôt, le parrainage (10%, 5%, 2%) et WhatsApp ?</h4>
-                        <p class="text-slate-300">Le dépôt minimum est fixé à <strong>$8.33 (5 000 FCFA)</strong>. Dès votre premier dépôt effectué, votre espace <strong>Parrainage</strong> se débloque automatiquement : vous percevez <strong>10%</strong> sur les dépôts de vos filleuls directs (Niveau 1), <strong>5%</strong> sur ceux de Niveau 2, et <strong>2%</strong> sur le Niveau 3. De plus, dès <strong>10 filleuls directs actifs</strong>, vos retraits et bonus sont débloqués sans frais supplémentaires. Chaque demande financière ouvre une fiche de transmission directe vers l'administrateur sur <strong>WhatsApp (+229 64 17 76 10)</strong>.</p>
+                        <p class="text-slate-300">Le dépôt minimum est fixé à <strong>$8.33 (5 000 FCFA)</strong>. Dès votre premier dépôt effectué, votre espace <strong>Parrainage</strong> se débloque automatiquement : vous percevez <strong>10%</strong> sur les dépôts de vos filleuls directs (Niveau 1), <strong>5%</strong> sur ceux de Niveau 2, et <strong>2%</strong> sur le Niveau 3. De plus, dès <strong>10 filleuls directs actifs</strong>, vos retraits et bonus sont débloqués sans frais supplémentaires. Chaque demande financière ouvre une fiche de transmission directe vers le support sur <strong>WhatsApp (+229 64 17 76 10)</strong>.</p>
                     </div>
                 </div>
 
-                <!-- ONGLET 2 : GUIDE DÉTAILLÉ DE CHAQUE JEU (POURQUOI & COMMENT) -->
                 <div id="faqContent-games" class="hidden space-y-3">
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-amber-300"><i class="fa-solid fa-dharmachakra mr-1.5"></i>1. Roue Impériale (Multiplicateur jusqu'à x25)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Idéal pour viser de gros multiplicateurs instantanés en un seul tour.<br><strong>Comment jouer :</strong> Choisissez votre mise et cliquez sur <em>Lancer la Roue</em>. Le segment sur lequel s'arrête l'aiguille multiplie immédiatement votre mise.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-emerald-400"><i class="fa-solid fa-gem mr-1.5"></i>2. Cyber Mines (Stratégie jusqu'à x15)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Vous gardez le contrôle total du risque et décidez quand encaisser.<br><strong>Comment jouer :</strong> Cliquez sur les cases de la grille pour révéler des diamants. Chaque diamant augmente votre multiplicateur. Cliquez sur <em>Encaisser</em> avant de tomber sur une mine.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-rose-400"><i class="fa-solid fa-rocket mr-1.5"></i>3. Crash Fusée (Progression en direct)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Permet de suivre l'ascension du multiplicateur en temps réel sur le graphique.<br><strong>Comment jouer :</strong> Lancez le décollage et cliquez sur <em>Éjecter & Encaisser</em> au moment où le multiplicateur vous convient, avant que la fusée n'explose.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-sky-400"><i class="fa-solid fa-dice-d20 mr-1.5"></i>4. Dés High-Low (Prédiction 1 à 100)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Parties ultra-rapides avec des probabilités claires.<br><strong>Comment jouer :</strong> Pariez sur un tirage inférieur à 50 (x1.95), supérieur à 50 (x1.95) ou exactement égal à 50 pour décrocher le jackpot x15.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-purple-400"><i class="fa-solid fa-circle-dot mr-1.5"></i>5. Plinko Pyramide (Arcade x1.5 à x5)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Des gains réguliers à chaque lâcher de bille.<br><strong>Comment jouer :</strong> Appuyez sur <em>Lâcher une Bille</em> et observez son rebond entre les picots jusqu'aux cases multiplicatrices situées en bas de la pyramide.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-amber-400"><i class="fa-solid fa-box-open mr-1.5"></i>6. Coffres Royaux (Gain direct x2.8)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Simple, direct et sans calcul complexe.<br><strong>Comment jouer :</strong> Sélectionnez l'un des 3 coffres mystères pour tenter de révéler le trésor et multiplier votre mise par 2.8.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-yellow-300"><i class="fa-solid fa-coins mr-1.5"></i>7. Pile ou Face Impérial (x1.95)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Parfait pour doubler rapidement votre capital de jeu.<br><strong>Comment jouer :</strong> Choisissez entre <em>PILE</em> ou <em>FACE</em> et lancez la pièce d'or.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-pink-400"><i class="fa-solid fa-crown mr-1.5"></i>8. Slots 777 (Jackpot jusqu'à x12)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> L'expérience classique des machines à sous à 3 rouleaux.<br><strong>Comment jouer :</strong> Actionnez le levier pour aligner 3 symboles identiques (Couronnes, Diamants ou 777).</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-emerald-300"><i class="fa-solid fa-spade mr-1.5"></i>9. Blackjack 21 (Duel Croupier x2)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Un jeu de cartes tactique où vos décisions influencent la manche.<br><strong>Comment jouer :</strong> Approchez-vous de 21 points sans dépasser en tirant une <em>Carte</em> ou en choisissant de <em>Rester</em> face au croupier.</p>
                     </div>
-
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-1">
                         <h4 class="font-display font-bold text-cyan-400"><i class="fa-solid fa-table-cells mr-1.5"></i>10. Keno Impérial (Tirage 20 numéros)</h4>
                         <p class="text-slate-300"><strong>Pourquoi y jouer :</strong> Vous choisissez vos propres numéros porte-bonheur.<br><strong>Comment jouer :</strong> Cochez 3 numéros entre 1 et 20 sur la grille puis validez le tirage pour remporter jusqu'à x3.5 votre mise.</p>
@@ -1348,7 +1281,7 @@
         </div>
     </div>
 
-    <!-- MODAL : REDIRECTION WHATSAPP AVEC MESSAGE PRÉREMPLI -->
+    <!-- MODAL : REDIRECTION WHATSAPP UNIQUEMENT AVEC MESSAGE PRÉREMPLI -->
     <div id="adminDispatchModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-4 relative border border-emerald-500/40">
             <button onclick="closeAdminDispatchModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
@@ -1363,7 +1296,7 @@
                     <span id="dispatchRefBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 border border-amber-500/30">
                         REF: TX-000000
                     </span>
-                    <h3 id="dispatchModalTitle" class="font-display font-bold text-sm sm:text-base text-white mt-1">Transmission à l'Administrateur</h3>
+                    <h3 id="dispatchModalTitle" class="font-display font-bold text-sm sm:text-base text-white mt-1">Transmission au Support WhatsApp</h3>
                 </div>
             </div>
 
@@ -1404,7 +1337,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
         // 0. CONFIGURATION CLOUD MULTI-APPAREILS (PROJET FIREBASE : royal-imperial)
@@ -1429,6 +1362,18 @@
         let cloudAuthenticatedUser = null;
         let isCloudReady = false;
         let activeUserUnsubscribe = null;
+        let cachedCloudPlayers = [];
+
+        // Capture immédiate du code parrain dans l'URL
+        (function captureReferralCodeFromUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const ref = (params.get('ref') || params.get('parrain') || '').trim().toUpperCase();
+                if (ref) {
+                    localStorage.setItem('imperial_pending_ref', ref);
+                }
+            } catch (e) {}
+        })();
 
         async function initFirebaseCloud() {
             let activeConfig = FALLBACK_FIREBASE_CONFIG;
@@ -1473,10 +1418,29 @@
             return doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'referral_index', refCode.toUpperCase());
         }
 
-        /**
-         * Fusionne de façon non destructive les historiques Cloud et local
-         * en dédoublonnant par signature (dateStr|type|title|amount).
-         */
+        async function loadCloudPlayersForReferrals() {
+            if (!isCloudReady) {
+                await initFirebaseCloud();
+            }
+            if (!isCloudReady || !firestoreDb || !cloudAuthenticatedUser) {
+                return getVipDatabase();
+            }
+            try {
+                const playersColRef = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'players');
+                const snap = await getDocs(playersColRef);
+                const list = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (data) list.push(data);
+                });
+                cachedCloudPlayers = list;
+                return list;
+            } catch (err) {
+                console.warn("Erreur chargement filleuls Cloud:", err);
+                return getVipDatabase();
+            }
+        }
+
         function mergeActivitiesSafe(cloudActivities = [], localActivities = []) {
             const map = new Map();
             const all = [
@@ -1493,10 +1457,6 @@
             return Array.from(map.values()).slice(0, 200);
         }
 
-        /**
-         * Restaure l'utilisateur en priorité depuis Firestore (avec fusion sécurisée
-         * de l'historique) et garde un repli local si Firestore est indisponible.
-         */
         async function restoreUserFromCloudFirst(email, passcode) {
             const normEmail = normalizeIdentityEmail(email);
             const rawEmail = String(email || '').trim().toLowerCase();
@@ -1584,8 +1544,7 @@
         }
 
         // =========================================================================
-        // 1. SYSTÈME DE DEVISES ($ PRINCIPAL HORS CFA + CONVERSION PAR PAYS)
-        // Base interne unique : FCFA (1 USD = 600 FCFA de référence)
+        // 1. SYSTÈME DE DEVISES (BÉNIN RETIRÉ)
         // =========================================================================
         const FCFA_PER_USD = 600;
         let homeCurrencyMode = 'USD';
@@ -1802,7 +1761,7 @@
         };
 
         // =========================================================================
-        // 2. BASE DE DONNÉES DES UTILISATEURS, MODÉRATION & PARRAINAGE MULTI-NIVEAUX
+        // 2. BASE DE DONNÉES DES UTILISATEURS & PARRAINAGE
         // =========================================================================
         const VIP_DB_VERSION_KEY = 'imperial_arena_users_v3_nodeposit';
         const VIP_ACTIVE_SESSION_KEY = 'imperial_arena_active_session_v3';
@@ -1863,19 +1822,18 @@
                 passcode: meta.passcode,
                 name: meta.name,
                 phone: meta.phone,
-                // Champs de modération & révocation (compatibles avec l'administration)
                 accountStatus: "active",
                 isBlocked: false,
                 blockReason: "",
                 blockedAt: null,
                 blockedBy: "",
                 revocationHistory: [],
-                // Statuts & soldes (base FCFA)
                 isActivated: isPreActivated,
                 isVip: false,
                 hasMadeFirstDeposit: false,
                 hasSubmittedFirstWithdraw: false,
                 balance: 0,
+                totalDeposits: 0,
                 bonusWonAmount: 0,
                 gameWinningsSinceBonus: 0,
                 totalGames: 0,
@@ -1889,7 +1847,7 @@
                 activities: [
                     {
                         category: 'deposit',
-                        type: 'deposit',
+                        type: 'account_creation',
                         title: 'Création du Compte Joueur',
                         detail: `Pays : ${(COUNTRIES_TELECOM_CONFIG[cCode] || COUNTRIES_TELECOM_CONFIG.INTL).name} • Solde initial : 0`,
                         amount: 0,
@@ -1923,27 +1881,6 @@
         }
 
         let currentUserRecord = null;
-        let cachedCloudPlayers = [];
-
-        async function loadCloudPlayersForReferrals() {
-            if (!isCloudReady || !firestoreDb || !cloudAuthenticatedUser) {
-                return getVipDatabase();
-            }
-            try {
-                const playersCol = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'players');
-                const snap = await getDocs(playersCol);
-                const cloudList = [];
-                snap.forEach(d => {
-                    const data = d.data();
-                    if (data) cloudList.push(data);
-                });
-                cachedCloudPlayers = cloudList;
-                return cloudList;
-            } catch (err) {
-                console.warn("Erreur lecture filleuls Cloud:", err);
-                return getVipDatabase();
-            }
-        }
 
         async function saveCurrentPlayerToDatabase() {
             if (!currentUserRecord) return;
@@ -1988,30 +1925,6 @@
             }
         }
 
-        async function fetchCloudUserByEmailAndPin(email, passcode) {
-            if (!isCloudReady || !firestoreDb || !cloudAuthenticatedUser) return null;
-            const normEmail = normalizeIdentityEmail(email);
-            const rawEmail = String(email || '').trim().toLowerCase();
-            const cleanPin = String(passcode || '').replace(/\D/g, '').trim();
-
-            try {
-                let docSnap = await getDoc(getPlayerCloudDocRef(normEmail));
-                if ((!docSnap || !docSnap.exists()) && rawEmail && rawEmail !== normEmail) {
-                    docSnap = await getDoc(getPlayerCloudDocRef(rawEmail));
-                }
-                if (!docSnap || !docSnap.exists()) return null;
-
-                const data = docSnap.data();
-                const storedPin = String(data?.passcode || '').replace(/\D/g, '').trim();
-                if (data && storedPin === cleanPin) {
-                    return data;
-                }
-            } catch (err) {
-                console.warn("Erreur lecture Cloud:", err);
-            }
-            return null;
-        }
-
         function attachRealtimeCloudListener(normEmail) {
             if (activeUserUnsubscribe) {
                 activeUserUnsubscribe();
@@ -2044,7 +1957,7 @@
             );
         }
 
-        // --- 2. MOTEUR AUDIO WEB AUDIO API (SIGNATURES SONORES PAR JEU) ---
+        // --- MOTEUR AUDIO WEB AUDIO API ---
         let audioCtx = null;
 
         function initAudio() {
@@ -2175,7 +2088,7 @@
             if (playerState.soundEnabled) playTickSound();
         };
 
-        // --- 3. ÉTAT GLOBAL DU JOUEUR ACTIF ---
+        // --- ÉTAT GLOBAL DU JOUEUR ACTIF ---
         let playerState = {
             name: 'MEMBRE',
             id: '#IMP-000',
@@ -2195,6 +2108,7 @@
             hasMadeFirstDeposit: false,
             hasSubmittedFirstWithdraw: false,
             balance: 0,
+            totalDeposits: 0,
             bonusWonAmount: 0,
             gameWinningsSinceBonus: 0,
             currentBet: 1000,
@@ -2217,7 +2131,7 @@
             playerState.name = user.name;
             playerState.id = user.vipCode;
             playerState.refCode = user.refCode || `PAR-${1000 + user.id}`;
-            playerState.referredByCode = user.referredByCode || null;
+            playerState.referredByCode = user.referredByCode || user.referredBy || null;
             playerState.countryCode = user.countryCode || detectCountryFromPhone(user.phone);
             playerState.phone = user.phone;
             playerState.email = user.email;
@@ -2232,6 +2146,7 @@
             playerState.hasMadeFirstDeposit = Boolean(user.hasMadeFirstDeposit);
             playerState.hasSubmittedFirstWithdraw = Boolean(user.hasSubmittedFirstWithdraw);
             playerState.balance = user.balance || 0;
+            playerState.totalDeposits = Number(user.totalDeposits || 0);
             playerState.bonusWonAmount = user.bonusWonAmount || 0;
             playerState.gameWinningsSinceBonus = user.gameWinningsSinceBonus || 0;
             playerState.totalGames = user.totalGames || 0;
@@ -2264,6 +2179,7 @@
             currentUserRecord.hasMadeFirstDeposit = playerState.hasMadeFirstDeposit;
             currentUserRecord.hasSubmittedFirstWithdraw = playerState.hasSubmittedFirstWithdraw;
             currentUserRecord.balance = playerState.balance;
+            currentUserRecord.totalDeposits = playerState.totalDeposits;
             currentUserRecord.bonusWonAmount = playerState.bonusWonAmount;
             currentUserRecord.gameWinningsSinceBonus = playerState.gameWinningsSinceBonus;
             currentUserRecord.totalGames = playerState.totalGames;
@@ -2290,7 +2206,7 @@
             return false;
         }
 
-        // --- REDIRECTION WHATSAPP PRÉREMPLIE (+229 64 17 76 10) ---
+        // --- REDIRECTION WHATSAPP UNIQUEMENT AVEC MESSAGES PROFESSIONNELS ---
         let lastDispatchMessageText = "";
 
         async function sendTelegramApprovalRequest({ refCode, eventType, playerEmail, amountFcfa, channel }) {
@@ -2308,12 +2224,12 @@
                 });
                 return await res.json();
             } catch (err) {
-                console.warn('[TELEGRAM NOTIFY]', err);
+                console.warn('[NOTIFY]', err);
                 return { ok: false };
             }
         }
 
-        function openAdminDispatchModal({ channel, operationLabel, amountFcfa, operator, phone, countryName, extraInfo, eventType = 'deposit' }) {
+        function openAdminDispatchModal({ operationLabel, amountFcfa, operator, phone, eventType = 'deposit' }) {
             const refCode = 'TX-' + Math.floor(100000 + Math.random() * 900000);
             const amountFormatted = formatCurrency(amountFcfa);
 
@@ -2450,15 +2366,12 @@
             const name = document.getElementById('regNameInput').value.trim().toUpperCase();
             const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
             const normEmail = normalizeIdentityEmail(email);
-            const countryCode = document.getElementById('regCountryInput').value || 'INTL';
+            const countryCode = document.getElementById('regCountryInput').value || 'CI';
             const phone = document.getElementById('regPhoneInput').value.trim();
             const normPhone = normalizeIdentityPhone(phone);
             const passcode = document.getElementById('regPasscodeInput').value.trim();
-            const refInput = (
-                document.getElementById('regReferralInput').value.trim() ||
-                localStorage.getItem('imperial_pending_ref') ||
-                ''
-            ).toUpperCase();
+            const rawRefInput = document.getElementById('regReferralInput').value.trim().toUpperCase();
+            const pendingRef = (rawRefInput || localStorage.getItem('imperial_pending_ref') || '').trim().toUpperCase();
             const errEl = document.getElementById('registerErrorAlert');
 
             if (!isCloudReady) {
@@ -2494,29 +2407,26 @@
             }
 
             let validReferrer = null;
-            if (refInput) {
-                validReferrer = db.find(u => (u.refCode || '').toUpperCase() === refInput);
+            if (pendingRef) {
+                validReferrer = db.find(u => (u.refCode || '').toUpperCase() === pendingRef);
                 if (!validReferrer && isCloudReady && firestoreDb && cloudAuthenticatedUser) {
                     try {
-                        const refSnap = await getDoc(getReferralIndexDocRef(refInput));
+                        const refSnap = await getDoc(getReferralIndexDocRef(pendingRef));
                         if (refSnap.exists()) validReferrer = refSnap.data();
                     } catch (err) {}
-                }
-                if (!validReferrer) {
-                    errEl.innerText = "Code parrain introuvable. Laissez vide ou saisissez un code valide.";
-                    errEl.classList.remove('hidden');
-                    return;
                 }
             }
 
             const nextId = db.length + 1 + Math.floor(Math.random() * 900);
-            const cfg = COUNTRIES_TELECOM_CONFIG[countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
             const myRefCode = `PAR-${1000 + nextId}`;
+            const cfg = COUNTRIES_TELECOM_CONFIG[countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
+            const referredCodeFinal = (validReferrer && validReferrer.refCode !== myRefCode) ? validReferrer.refCode : (pendingRef && pendingRef !== myRefCode ? pendingRef : null);
+
             const newUser = createInitialUserRecord({
                 id: nextId,
                 vipCode: `#IMP-${cfg.dialCode.replace('+', '')}-${String(nextId).padStart(4, '0')}`,
                 refCode: myRefCode,
-                referredByCode: (validReferrer && validReferrer.refCode && validReferrer.refCode !== myRefCode) ? validReferrer.refCode : null,
+                referredByCode: referredCodeFinal,
                 countryCode: countryCode,
                 email: email,
                 passcode: passcode,
@@ -2592,7 +2502,7 @@
             }
         };
 
-        function enterArenaForUser(user) {
+        async function enterArenaForUser(user) {
             syncUserToPlayerState(user);
             const normEmail = normalizeIdentityEmail(user.email);
             attachRealtimeCloudListener(normEmail);
@@ -2602,7 +2512,7 @@
             mainWrap.classList.remove('hidden');
             mainWrap.classList.add('flex');
 
-            const userCountry = playerState.countryCode || 'INTL';
+            const userCountry = playerState.countryCode || 'CI';
             ['activation', 'deposit', 'withdraw'].forEach(prefix => {
                 const cSel = document.getElementById(`${prefix}Country`);
                 if (cSel) cSel.value = userCountry;
@@ -2621,8 +2531,10 @@
             startVerticalWinnersCarousel();
             updateBonusGiftBoxUI();
             updateDashboardUI();
-            loadCloudPlayersForReferrals().then(() => updateDashboardUI());
             switchMainSection('games');
+
+            await loadCloudPlayersForReferrals();
+            updateDashboardUI();
         }
 
         window.logoutVip = function() {
@@ -2642,7 +2554,7 @@
             document.getElementById('vipPasscodeInput').value = '';
         };
 
-        // --- 4. BONUS DE BIENVENUE (3 COFFRETS ALÉATOIRES PAR UTILISATEUR) ---
+        // --- BONUS DE BIENVENUE ---
         function updateBonusGiftBoxUI() {
             const pill = document.getElementById('bonusStatusPill');
             const subtitle = document.getElementById('bonusDrawSubtitle');
@@ -2746,6 +2658,7 @@
                 addActivity({
                     category: 'deposit',
                     type: 'bonus',
+                    status: 'approved',
                     title: 'Dotation Bonus de Bienvenue',
                     detail: `Coffret #${giftIdx + 1} (Tentative ${attemptNumber}/3) • Crédité sur Cagnotte Bonus`,
                     amount: prize,
@@ -2776,7 +2689,7 @@
             updateDashboardUI();
         };
 
-        // --- 5. ACTIVATION DU COMPTE & MIGRATION VIP (VIA WHATSAPP ADMIN) ---
+        // --- ACTIVATION DU COMPTE & MIGRATION VIP ---
         window.processAccountActivation = function(e) {
             e.preventDefault();
             if (isAccountBlockedCheck()) return;
@@ -2786,27 +2699,25 @@
             const countryCfg = COUNTRIES_TELECOM_CONFIG[countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
             const op = document.getElementById('activationOperator').value;
             const phone = document.getElementById('activationPhoneInput').value.trim();
-            const channel = 'whatsapp';
 
             playerState.countryCode = countryCode;
             playerState.phone = phone || playerState.phone;
 
             const refCode = openAdminDispatchModal({
-                channel,
                 operationLabel: `Activation de Compte (${countryCfg.name})`,
                 amountFcfa: 3000,
                 operator: op,
                 phone: playerState.phone,
-                countryName: countryCfg.name,
-                extraInfo: "Validation de l'activation du compte par l'administrateur",
                 eventType: 'activation'
             });
 
             addActivity({
                 category: 'deposit',
                 type: 'activation',
-                title: `Demande Activation (${countryCfg.name})`,
-                detail: `Réf ${refCode} • ${op} • En attente admin`,
+                status: 'pending',
+                refCode: refCode,
+                title: `Demande d'activation (${countryCfg.name})`,
+                detail: `Réf ${refCode} • ${op}`,
                 amount: 3000,
                 isPositive: false
             });
@@ -2847,24 +2758,22 @@
             }
 
             const countryCfg = COUNTRIES_TELECOM_CONFIG[playerState.countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
-            const channel = 'whatsapp';
 
             const refCode = openAdminDispatchModal({
-                channel,
                 operationLabel: "Migration vers Statut VIP Élite",
                 amountFcfa: 50000,
                 operator: countryCfg.operators[0],
                 phone: playerState.phone,
-                countryName: countryCfg.name,
-                extraInfo: "Demande de passage au statut VIP (retraits rapides & bonus 5%)",
                 eventType: 'vip_upgrade'
             });
 
             addActivity({
                 category: 'deposit',
-                type: 'vip',
+                type: 'vip_upgrade',
+                status: 'pending',
+                refCode: refCode,
                 title: 'Demande Migration Statut VIP',
-                detail: `Réf ${refCode} • En attente admin`,
+                detail: `Réf ${refCode}`,
                 amount: 50000,
                 isPositive: false
             });
@@ -2874,30 +2783,75 @@
             updateDashboardUI();
         };
 
-        // --- 6. PARRAINAGE MULTI-NIVEAUX (10% / 5% / 2%) & OBJECTIF GRATUIT 10 FILLEULS ACTIFS ---
-        function computeReferralStats(myCode, allPlayers) {
+        // --- PARRAINAGE MULTI-NIVEAUX (PRIORITÉ SERVEUR + REPLI TOTALDEPOSITS/ACTIVITIES/REFERRALLOGS) ---
+        function getPlayerConfirmedDepositsTotal(p) {
+            if (!p) return 0;
+            const explicitTotal = Number(p.totalDeposits || 0);
+            if (explicitTotal > 0) return explicitTotal;
+
+            const acts = Array.isArray(p.activities) ? p.activities : [];
+            return acts.reduce((sum, a) => {
+                const isDep = (a.category === 'deposit' || a.type === 'deposit') && a.isPositive === true;
+                const isConfirmed = a.status === 'approved' || a.confirmedByAdmin === true || /validé|confirmé/i.test(a.title || a.label || '');
+                const isNotBonusOrCreation = !/création|bonus|parrainage/i.test(a.title || a.label || '');
+                return (isDep && isConfirmed && isNotBonusOrCreation) ? sum + Number(a.amount || 0) : sum;
+            }, 0);
+        }
+
+        function getActiveDirectReferralsCount() {
+            const sourceList = (Array.isArray(cachedCloudPlayers) && cachedCloudPlayers.length > 0)
+                ? cachedCloudPlayers
+                : getVipDatabase();
+            const myCode = (playerState.refCode || '').toUpperCase();
+            if (!myCode) return 0;
+            const cloudCount = sourceList.filter(u =>
+                String(u.referredByCode || u.referredBy || '').toUpperCase() === myCode &&
+                (Boolean(u.hasMadeFirstDeposit) || getPlayerConfirmedDepositsTotal(u) >= 5000)
+            ).length;
+            const logsL1 = (playerState.referralLogs || []).filter(l => /niveau 1/i.test(l.levelLabel || ''));
+            const uniqueLogsNames = new Set(logsL1.map(l => String(l.fromName || '').trim().toUpperCase()).filter(Boolean));
+            return Math.max(cloudCount, uniqueLogsNames.size);
+        }
+
+        function computeReferralStats(myCode, allPlayers, currentPlayerDoc) {
             const code = String(myCode || '').trim().toUpperCase();
             const sourceList = (Array.isArray(cachedCloudPlayers) && cachedCloudPlayers.length > 0)
                 ? cachedCloudPlayers
                 : (allPlayers || []);
             const direct = sourceList.filter(p => String(p.referredByCode || p.referredBy || '').toUpperCase() === code);
-            const activeDirect = direct.filter(p => p.hasMadeFirstDeposit === true || Number(p.totalDeposits || 0) >= 5000);
+            const activeDirect = direct.filter(p => p.hasMadeFirstDeposit === true || getPlayerConfirmedDepositsTotal(p) >= 5000);
 
-            const commissionsL1 = direct.reduce((sum, p) => sum + Number(p.totalDeposits || 0) * 0.10, 0);
-            const totalCommissions = Math.max(Number(playerState.referralEarnings || 0), Math.round(commissionsL1));
+            // Repli automatique sur referralLogs (alimenté par api/webhook.js) si la liste Cloud est vide/bloquée
+            const logsL1 = (playerState.referralLogs || []).filter(l => /niveau 1/i.test(l.levelLabel || ''));
+            const uniqueLogsNames = new Set(logsL1.map(l => String(l.fromName || '').trim().toUpperCase()).filter(Boolean));
+
+            const totalInscrits = Math.max(direct.length, uniqueLogsNames.size);
+            const totalActifs = Math.max(activeDirect.length, uniqueLogsNames.size);
+
+            const serverEarnings = Number(currentPlayerDoc?.referralEarnings ?? playerState?.referralEarnings ?? 0);
+            const fallbackCommissionsL1 = direct.reduce((sum, p) => sum + getPlayerConfirmedDepositsTotal(p) * 0.10, 0);
+            const totalCommissions = serverEarnings > 0 ? serverEarnings : Math.round(fallbackCommissionsL1);
 
             const elInscrits = document.getElementById('referralDirectCount');
             const elActifs = document.getElementById('referralActiveCount');
             const elGains = document.getElementById('referralTotalEarnings');
 
-            if (elInscrits) elInscrits.textContent = String(direct.length);
-            if (elActifs) elActifs.textContent = `${activeDirect.length} / 10`;
+            if (elInscrits) elInscrits.textContent = String(totalInscrits);
+            if (elActifs) elActifs.textContent = `${totalActifs} / 10`;
             if (elGains) elGains.textContent = formatCurrency(totalCommissions);
+
+            // Met aussi à jour la barre de progression "Déblocage Gratuit 10 Filleuls"
+            const goalBadge = document.getElementById('referralGoalCounterBadge');
+            const goalBar = document.getElementById('referralUnlockProgressBar');
+            if (goalBadge) goalBadge.innerText = `${totalActifs} / 10`;
+            if (goalBar) goalBar.style.width = `${Math.min(100, totalActifs * 10)}%`;
 
             const listEl = document.getElementById('referralNetworkList');
             if (listEl && direct.length > 0 && (!playerState.referralLogs || playerState.referralLogs.length === 0)) {
                 listEl.innerHTML = direct.map(p => {
-                    const isAct = p.hasMadeFirstDeposit === true || Number(p.totalDeposits || 0) >= 5000;
+                    const depTotal = getPlayerConfirmedDepositsTotal(p);
+                    const isAct = p.hasMadeFirstDeposit === true || depTotal >= 5000;
+                    const estComm = Math.round(depTotal * 0.10);
                     return `
                         <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-xs">
                             <div>
@@ -2906,80 +2860,13 @@
                                     ${isAct ? '✅ Filleul Actif (Dépôt effectué)' : '⏳ Inscrit (En attente dépôt)'}
                                 </span>
                             </div>
-                            <strong class="font-display font-bold text-purple-300">Niveau 1 (10%)</strong>
+                            <strong class="font-display font-bold text-purple-300">
+                                ${estComm > 0 ? `+${formatCurrency(estComm)}` : 'Niveau 1 (10%)'}
+                            </strong>
                         </div>
                     `;
                 }).join('');
             }
-        }
-
-        function getActiveDirectReferralsCount() {
-            const db = (Array.isArray(cachedCloudPlayers) && cachedCloudPlayers.length > 0)
-                ? cachedCloudPlayers
-                : getVipDatabase();
-            const myCode = (playerState.refCode || '').toUpperCase();
-            if (!myCode) return 0;
-            return db.filter(u => (u.referredByCode || u.referredBy || '').toUpperCase() === myCode && Boolean(u.hasMadeFirstDeposit || Number(u.totalDeposits || 0) >= 5000)).length;
-        }
-
-        async function distributeReferralCommissions(depositorUser, depositAmount) {
-            if (!depositorUser || !depositorUser.referredByCode) return;
-            const db = getVipDatabase();
-            const rates = [
-                { level: 1, rate: 0.10, label: 'Niveau 1 (10%)' },
-                { level: 2, rate: 0.05, label: 'Niveau 2 (5%)' },
-                { level: 3, rate: 0.02, label: 'Niveau 3 (2%)' }
-            ];
-
-            let currentRefCode = depositorUser.referredByCode;
-            for (const tier of rates) {
-                if (!currentRefCode) break;
-                let sponsor = db.find(u => (u.refCode || '').toUpperCase() === currentRefCode.toUpperCase());
-
-                if (!sponsor && isCloudReady && firestoreDb && cloudAuthenticatedUser) {
-                    try {
-                        const idxSnap = await getDoc(getReferralIndexDocRef(currentRefCode));
-                        if (idxSnap.exists() && idxSnap.data().normEmail) {
-                            const spSnap = await getDoc(getPlayerCloudDocRef(idxSnap.data().normEmail));
-                            if (spSnap.exists()) sponsor = spSnap.data();
-                        }
-                    } catch (err) {}
-                }
-
-                if (!sponsor) break;
-
-                if (sponsor.hasMadeFirstDeposit) {
-                    const commission = Math.round(depositAmount * tier.rate);
-                    sponsor.balance = (sponsor.balance || 0) + commission;
-                    sponsor.referralEarnings = (sponsor.referralEarnings || 0) + commission;
-                    if (!Array.isArray(sponsor.referralLogs)) sponsor.referralLogs = [];
-                    sponsor.referralLogs.unshift({
-                        fromName: depositorUser.name,
-                        levelLabel: tier.label,
-                        amount: commission,
-                        dateStr: formatNow()
-                    });
-                    if (!Array.isArray(sponsor.activities)) sponsor.activities = [];
-                    sponsor.activities.unshift({
-                        category: 'deposit',
-                        type: 'referral',
-                        title: `Commission Parrainage ${tier.label}`,
-                        detail: `Filleul : ${depositorUser.name} • Dépôt : ${formatCurrency(depositAmount)}`,
-                        amount: commission,
-                        isPositive: true,
-                        dateStr: formatNow()
-                    });
-
-                    if (isCloudReady && firestoreDb && cloudAuthenticatedUser) {
-                        try {
-                            const spNormEmail = normalizeIdentityEmail(sponsor.email);
-                            await setDoc(getPlayerCloudDocRef(spNormEmail), JSON.parse(JSON.stringify(sponsor)), { merge: true });
-                        } catch (err) {}
-                    }
-                }
-                currentRefCode = sponsor.referredByCode;
-            }
-            localStorage.setItem(VIP_DB_VERSION_KEY, JSON.stringify(db));
         }
 
         window.copyReferralCode = function() {
@@ -3004,7 +2891,7 @@
             showResultBanner("Lien Copié", "Lien d'invitation copié ! Partagez-le pour toucher 10%, 5% et 2% ou atteindre 10 filleuls actifs.", "win");
         };
 
-        // --- 7. DÉPÔT & RETRAIT (VIA WHATSAPP ADMIN + SÉLECTION COMPTES) ---
+        // --- DÉPÔT & RETRAIT ---
         window.processDirectDeposit = function(e) {
             e.preventDefault();
             if (isAccountBlockedCheck()) return;
@@ -3014,7 +2901,6 @@
             const countryCfg = COUNTRIES_TELECOM_CONFIG[countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
             const operator = document.getElementById('depositOperator').value;
             const account = document.getElementById('depositAccountNumber').value.trim();
-            const channel = 'whatsapp';
 
             if (!amount || amount < 5000) {
                 showResultBanner("Montant minimum non atteint", `Le dépôt minimum autorisé est de ${formatCurrency(5000)}.`, "lose");
@@ -3022,20 +2908,19 @@
             }
 
             const refCode = openAdminDispatchModal({
-                channel,
                 operationLabel: `Dépôt sur Compte (${countryCfg.name})`,
                 amountFcfa: amount,
                 operator: operator,
                 phone: account,
-                countryName: countryCfg.name,
-                extraInfo: "Rechargement du solde joueur après confirmation paiement",
                 eventType: 'deposit'
             });
 
             addActivity({
                 category: 'deposit',
                 type: 'deposit',
-                title: `Demande Dépôt ${operator} (${countryCfg.name})`,
+                status: 'pending',
+                refCode: refCode,
+                title: `Demande Dépôt ${operator}`,
                 detail: `Réf ${refCode} • Compte : ${account}`,
                 amount: amount,
                 isPositive: true
@@ -3124,7 +3009,6 @@
             const countryCfg = COUNTRIES_TELECOM_CONFIG[countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
             const operator = document.getElementById('withdrawOperator').value;
             const account = document.getElementById('withdrawAccountNumber').value.trim();
-            const channel = 'whatsapp';
             const useMain = document.getElementById('withdrawCheckMain').checked;
             const useBonus = document.getElementById('withdrawCheckBonus').checked;
 
@@ -3175,27 +3059,21 @@
             }
 
             const selectedAccountsLabel = [useMain ? 'Compte Principal' : '', useBonus ? 'Compte Bonus' : ''].filter(Boolean).join(' + ');
-            const processingDelayText = (playerState.isVip || status.isUnlockedByReferrals)
-                ? (playerState.isVip
-                    ? "Traitement VIP automatique en quelques minutes"
-                    : `Débloqué via parrainage (${status.activeDirects}/10 filleuls actifs) • Traitement prioritaire`)
-                : "Traitement Classique sous 24 heures minimum";
 
             const refCode = openAdminDispatchModal({
-                channel,
                 operationLabel: `Demande de Retrait (${selectedAccountsLabel})`,
                 amountFcfa: amount,
                 operator: operator,
                 phone: account,
-                countryName: countryCfg.name,
-                extraInfo: `Comptes sélectionnés : ${selectedAccountsLabel} • ${processingDelayText}`,
                 eventType: 'withdraw'
             });
 
             addActivity({
                 category: 'withdraw',
                 type: 'withdraw',
-                title: `Demande Retrait ${operator} (${countryCfg.name})`,
+                status: 'pending',
+                refCode: refCode,
+                title: `Demande Retrait ${operator}`,
                 detail: `Réf ${refCode} • ${selectedAccountsLabel} • Vers ${account}`,
                 amount: amount,
                 isPositive: false
@@ -3207,7 +3085,7 @@
             updateDashboardUI();
         };
 
-        // --- 8. CATALOGUE DES 10 JEUX, ICÔNES 3D ANIMÉES & MOTEURS DE JEU ---
+        // --- CATALOGUE DES 10 JEUX & MOTEURS ---
         const GAMES_CATALOG = [
             { id: 'wheel', name: 'Roue Impériale', subtitle: 'Multiplicateur jusqu\'à x25', maxMult: 'x25', badgeColor: 'text-amber-400', glow: 'from-amber-500/20 to-yellow-600/5' },
             { id: 'mines', name: 'Cyber Mines', subtitle: 'Révélez les diamants (x15)', maxMult: 'x15', badgeColor: 'text-emerald-400', glow: 'from-emerald-500/20 to-teal-600/5' },
@@ -3271,7 +3149,6 @@
                         ctx.ellipse(0, 4, 38, 26, 0, 0, Math.PI * 2);
                         ctx.fillStyle = '#78350f';
                         ctx.fill();
-
                         ctx.scale(1, 0.70);
                         ctx.rotate(t * 1.5);
                         const colors = ['#f59e0b', '#0f172a', '#10b981', '#1e293b', '#e11d48', '#2563eb', '#9333ea', '#0f172a'];
@@ -3419,7 +3296,7 @@
                         ctx.lineWidth = 2;
                         ctx.stroke();
                     } else if (g.id === 'slots') {
-                        ['🍒', '7️⃣', '💎'].forEach((sym, i) => {
+                        ['👑', '7️⃣', '💎'].forEach((sym, i) => {
                             const offset = Math.sin(t * 5.5 + i * 1.2) * 5;
                             ctx.fillStyle = '#0f172a';
                             ctx.strokeStyle = 'rgba(244, 114, 182, 0.45)';
@@ -3441,7 +3318,6 @@
                         ctx.roundRect(-16, -24, 32, 48, 5);
                         ctx.fill();
                         ctx.restore();
-
                         ctx.save();
                         ctx.translate(cx + 10, cy);
                         ctx.rotate(0.18 + Math.sin(t * 2) * 0.05);
@@ -3477,7 +3353,6 @@
             lobbyIconsAnimId = requestAnimationFrame(drawIcons);
         }
 
-        // --- CARROUSEL VERTICAL RÉALISTE DES 200 GAGNANTS EN DIRECT ---
         const WINNERS_POOL_200 = (() => {
             const firstNames = ["Kouassi", "Aminata", "Moussa", "Fatou", "Jean", "Brice", "Chancelle", "Ibrahim", "Nadine", "Samuel", "Ornella", "Franck", "Arsène", "Landry", "Mariam", "Koffi", "Clarisse", "Yao", "Cedric", "Sylvie"];
             const lastNames = ["K.", "T.", "D.", "B.", "M.", "N.", "O.", "S.", "A.", "E."];
@@ -3527,26 +3402,16 @@
             winnersCarouselTimer = setInterval(pushWinnerRow, 3600);
         }
 
-        // --- OUVERTURE D'UN JEU ---
         window.openGame = function(gameId) {
             if (isAccountBlockedCheck()) return;
             if (!playerState.isActivated) {
-                showResultBanner(
-                    "Activation Requise",
-                    `Veuillez d'abord activer votre compte (${formatCurrency(3000)}) avant d'accéder aux jeux.`,
-                    "lose"
-                );
+                showResultBanner("Activation Requise", `Veuillez d'abord activer votre compte (${formatCurrency(3000)}) avant d'accéder aux jeux.`, "lose");
                 const banner = document.getElementById('accountActivationBanner');
                 if (banner) banner.scrollIntoView({ behavior: 'smooth' });
                 return;
             }
-
             if (!playerState.hasMadeFirstDeposit) {
-                showResultBanner(
-                    "Rechargement Requis",
-                    `Effectuez votre premier dépôt minimum de ${formatCurrency(5000)} pour débloquer l'accès aux jeux.`,
-                    "lose"
-                );
+                showResultBanner("Rechargement Requis", `Effectuez votre premier dépôt minimum de ${formatCurrency(5000)} pour débloquer l'accès aux jeux.`, "lose");
                 switchMainSection('deposit');
                 const depInput = document.getElementById('depositAmountInput');
                 if (depInput && !depInput.value) depInput.value = 5000;
@@ -3586,7 +3451,6 @@
             document.getElementById('lobbyView').classList.remove('hidden');
         };
 
-        // --- FLUX TEMPS RÉEL DANS L'ARÈNE DU JEU ACTIF ---
         let activeLiveStreamTimer = null;
         function stopActiveGameLiveStream() {
             if (activeLiveStreamTimer) {
@@ -3638,7 +3502,6 @@
             }, 900);
         }
 
-        // --- GESTION DE LA MISE & RÈGLEMENT DE PARTIE ---
         window.setBet = function(amount) {
             playerState.currentBet = amount;
             document.getElementById('currentBetDisplay').innerText = formatCurrency(amount);
@@ -3896,7 +3759,7 @@
             settleGameOutcome('mines', 'Cyber Mines', minesState.bet, winAmount, `${minesState.revealed} diamant(s) • x${minesState.mult.toFixed(2)}`);
         };
 
-        // --- JEU 3 : CRASH FUSÉE (TRAJECTOIRE EN DIRECT SUR CANVAS) ---
+        // --- JEU 3 : CRASH FUSÉE ---
         let crashState = { running: false, bet: 0, mult: 1.0, targetCrash: 1.0, timer: null, points: [] };
 
         function drawCrashIdleGraph() {
@@ -4017,7 +3880,7 @@
                     renderCrashTrajectory(crashState.points, true);
                     settleGameOutcome('crash', 'Crash Fusée', crashState.bet, 0, `Explosion à ${crashState.targetCrash.toFixed(2)}x`);
                 }
-            }, 95);
+            }, 130);
         };
 
         window.cashoutCrash = function() {
@@ -4028,7 +3891,7 @@
             document.getElementById('crashCashoutBtn').disabled = true;
             const winAmount = Math.round(crashState.bet * crashState.mult);
             document.getElementById('crashStatusText').innerText = `Éjecté à ${crashState.mult.toFixed(2)}x !`;
-            settleGameOutcome('crash', 'Crash Fusée', crashState.bet, winAmount, `Éjection réussie à ${crashState.mult.toFixed(2)}x`);
+            settleGameOutcome('crash', 'Crash Fusée', crashState.bet, winAmount, `Éjection à ${crashState.mult.toFixed(2)}x`);
         };
 
         // --- JEU 4 : DÉS HIGH-LOW ---
@@ -4041,19 +3904,24 @@
             playGameSignatureSound('dice');
             const isWin = Math.random() < 0.50;
             let rolled = 50;
-            if (isWin) {
-                if (choice === 'low') rolled = Math.floor(Math.random() * 49) + 1;
-                else if (choice === 'high') rolled = Math.floor(Math.random() * 50) + 51;
-                else rolled = 50;
+
+            if (choice === 'low') {
+                rolled = isWin ? (1 + Math.floor(Math.random() * 49)) : (50 + Math.floor(Math.random() * 51));
+            } else if (choice === 'high') {
+                rolled = isWin ? (51 + Math.floor(Math.random() * 50)) : (1 + Math.floor(Math.random() * 50));
             } else {
-                if (choice === 'low') rolled = Math.floor(Math.random() * 51) + 50;
-                else if (choice === 'high') rolled = Math.floor(Math.random() * 50) + 1;
-                else rolled = Math.random() < 0.5 ? 24 : 76;
+                rolled = Math.random() < 0.15 ? 50 : (Math.random() < 0.5 ? 49 : 51);
             }
 
             document.getElementById('diceVisual').innerText = rolled;
-            const mult = choice === 'exact' ? 15.0 : 1.95;
-            settleGameOutcome('dice', 'Dés High-Low', bet, isWin ? Math.round(bet * mult) : 0, `Tirage : ${rolled} (Choix : ${choice.toUpperCase()})`);
+
+            let mult = 0;
+            if (choice === 'low' && rolled < 50) mult = 1.95;
+            if (choice === 'high' && rolled > 50) mult = 1.95;
+            if (choice === 'exact' && rolled === 50) mult = 15;
+
+            const payout = mult > 0 ? Math.round(bet * mult) : 0;
+            settleGameOutcome('dice', 'Dés High-Low', bet, payout, `Chiffre tiré : ${rolled}`);
         };
 
         // --- JEU 5 : PLINKO PYRAMIDE ---
@@ -4062,22 +3930,28 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#94a3b8';
-            for (let r = 0; r < 6; r++) {
-                const count = r + 3;
-                const spacing = 36;
-                const startX = (canvas.width - (count - 1) * spacing) / 2;
-                for (let c = 0; c < count; c++) {
+
+            ctx.fillStyle = '#fbbf24';
+            for (let row = 0; row < 6; row++) {
+                const cols = row + 3;
+                const spacingX = 36;
+                const startX = (canvas.width - (cols - 1) * spacingX) / 2;
+                const y = 32 + row * 28;
+                for (let c = 0; c < cols; c++) {
                     ctx.beginPath();
-                    ctx.arc(startX + c * spacing, 32 + r * 30, 3.5, 0, Math.PI * 2);
+                    ctx.arc(startX + c * spacingX, y, 3.5, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }
+
             if (ballX !== null && ballY !== null) {
-                ctx.fillStyle = '#fbbf24';
                 ctx.beginPath();
                 ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
+                ctx.fillStyle = '#10b981';
                 ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
             }
         }
 
@@ -4088,31 +3962,31 @@
             updateDashboardUI();
 
             playGameSignatureSound('plinko');
-            let y = 12;
-            let x = 160;
             const isWin = Math.random() < 0.50;
-            const targetMult = isWin ? [1.5, 2, 5][Math.floor(Math.random() * 3)] : 0;
+            const slots = [5, 2, 1.5, 2, 5];
+            const targetIdx = isWin ? [0, 1, 3, 4][Math.floor(Math.random() * 4)] : 2;
+            const targetX = 32 + targetIdx * 64;
 
-            const interval = setInterval(() => {
-                y += 14;
-                x += (Math.random() - 0.5) * 26;
-                x = Math.max(30, Math.min(290, x));
-                drawPlinkoBoard(x, y);
-                if (y >= 205) {
-                    clearInterval(interval);
-                    settleGameOutcome(
-                        'plinko',
-                        'Plinko Pyramide',
-                        bet,
-                        isWin ? Math.round(bet * targetMult) : 0,
-                        isWin ? `Case x${targetMult}` : 'Sortie hors multiplicateur'
-                    );
+            let step = 0;
+            let bx = 160;
+            let by = 14;
+            const anim = setInterval(() => {
+                step++;
+                by += 18;
+                bx += ((targetX - bx) * 0.25) + (Math.random() - 0.5) * 14;
+                drawPlinkoBoard(bx, by);
+                playTone(720 + step * 60, 'sine', 0.05, 0.04, 0);
+                if (by >= 202) {
+                    clearInterval(anim);
+                    const mult = isWin ? slots[targetIdx] : 0;
+                    const payout = mult > 0 ? Math.round(bet * mult) : 0;
+                    settleGameOutcome('plinko', 'Plinko Pyramide', bet, payout, mult > 0 ? `Multiplicateur x${mult}` : 'Case neutre');
                 }
-            }, 60);
+            }, 95);
         };
 
         // --- JEU 6 : COFFRES ROYAUX ---
-        window.openChest = function(choiceIdx) {
+        window.openChest = function(idx) {
             if (!checkCanPlaceBet()) return;
             const bet = playerState.currentBet;
             playerState.balance -= bet;
@@ -4120,7 +3994,18 @@
 
             playGameSignatureSound('chests');
             const isWin = Math.random() < 0.50;
-            settleGameOutcome('chests', 'Coffres Royaux', bet, isWin ? Math.round(bet * 2.8) : 0, isWin ? `Coffre #${choiceIdx + 1} rempli d'or !` : `Coffre #${choiceIdx + 1} vide`);
+            const btn = document.getElementById(`chestBtn-${idx}`);
+            if (btn) {
+                btn.innerHTML = isWin
+                    ? '<i class="fa-solid fa-gem text-3xl text-emerald-400"></i><span class="text-[10px] font-bold text-emerald-300">Trésor x2.8 !</span>'
+                    : '<i class="fa-solid fa-box-open text-3xl text-slate-500"></i><span class="text-[10px] font-bold text-slate-400">Coffre Vide</span>';
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fa-solid fa-box-archive text-3xl text-amber-400"></i><span class="text-[10px] font-bold text-slate-300">Coffre ${['I', 'II', 'III'][idx]}</span>`;
+                }, 1800);
+            }
+
+            const payout = isWin ? Math.round(bet * 2.8) : 0;
+            settleGameOutcome('chests', 'Coffres Royaux', bet, payout, isWin ? `Coffre #${idx + 1} : Trésor x2.8` : `Coffre #${idx + 1} vide`);
         };
 
         // --- JEU 7 : PILE OU FACE IMPÉRIAL ---
@@ -4137,14 +4022,17 @@
             disc.classList.add('animate-coin');
 
             const isWin = Math.random() < 0.50;
-            const landed = isWin ? choice : (choice === 'PILE' ? 'FACE' : 'PILE');
+            const result = isWin ? choice : (choice === 'PILE' ? 'FACE' : 'PILE');
+
             setTimeout(() => {
-                disc.innerText = landed;
-                settleGameOutcome('coin', 'Pile ou Face', bet, isWin ? Math.round(bet * 1.95) : 0, `Résultat : ${landed}`);
-            }, 900);
+                disc.innerText = result;
+                const payout = isWin ? Math.round(bet * 1.95) : 0;
+                settleGameOutcome('coin', 'Pile ou Face', bet, payout, `Résultat : ${result}`);
+            }, 950);
         };
 
         // --- JEU 8 : SLOTS 777 ---
+        const SLOT_SYMBOLS = ['👑', '💎', '7️⃣', '🔔', '🍀'];
         window.spinSlots = function() {
             if (!checkCanPlaceBet()) return;
             const bet = playerState.currentBet;
@@ -4152,117 +4040,119 @@
             updateDashboardUI();
 
             playGameSignatureSound('slots');
-            const symbols = ['🍒', '💎', '7️⃣', '👑', '🔔'];
-            let ticks = 0;
-            const anim = setInterval(() => {
-                ticks++;
-                for (let r = 0; r < 3; r++) {
-                    document.getElementById(`slotReel-${r}`).innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                }
-                if (ticks >= 9) {
-                    clearInterval(anim);
-                    const isWin = Math.random() < 0.50;
-                    if (isWin) {
-                        const s = symbols[Math.floor(Math.random() * 3)];
-                        document.getElementById('slotReel-0').innerText = s;
-                        document.getElementById('slotReel-1').innerText = s;
-                        document.getElementById('slotReel-2').innerText = s;
-                        const mult = s === '💎' ? 12 : (s === '7️⃣' ? 7 : 4);
-                        settleGameOutcome('slots', 'Slots 777', bet, Math.round(bet * mult), `Alignement triple ${s} (x${mult})`);
-                    } else {
-                        document.getElementById('slotReel-0').innerText = '🍒';
-                        document.getElementById('slotReel-1').innerText = '🔔';
-                        document.getElementById('slotReel-2').innerText = '💎';
-                        settleGameOutcome('slots', 'Slots 777', bet, 0, 'Aucun alignement');
-                    }
-                }
-            }, 90);
+            const isWin = Math.random() < 0.50;
+            let res = [];
+            if (isWin) {
+                const sym = SLOT_SYMBOLS[Math.floor(Math.random() * 3)];
+                res = Math.random() < 0.35 ? [sym, sym, sym] : [sym, sym, SLOT_SYMBOLS[3]];
+            } else {
+                res = ['👑', '🔔', '🍀'];
+            }
+
+            res.forEach((s, i) => {
+                document.getElementById(`slotReel-${i}`).innerText = s;
+            });
+
+            let mult = 0;
+            if (res[0] === res[1] && res[1] === res[2]) mult = 12;
+            else if (res[0] === res[1] || res[1] === res[2] || res[0] === res[2]) mult = 2.2;
+
+            const payout = mult > 0 ? Math.round(bet * mult) : 0;
+            settleGameOutcome('slots', 'Slots 777', bet, payout, `Tirage : ${res.join(' ')}`);
         };
 
         // --- JEU 9 : BLACKJACK 21 ---
-        let bjState = { active: false, bet: 0, playerScore: 0, dealerScore: 0 };
+        let bjState = { active: false, bet: 0, playerCards: [], dealerCards: [] };
+
+        function drawCard() {
+            const vals = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 11];
+            return vals[Math.floor(Math.random() * vals.length)];
+        }
+        function sumHand(cards) {
+            let sum = cards.reduce((a, b) => a + b, 0);
+            let aces = cards.filter(c => c === 11).length;
+            while (sum > 21 && aces > 0) { sum -= 10; aces--; }
+            return sum;
+        }
+        function renderBjHands() {
+            const render = arr => arr.map(c => `<div class="w-9 h-12 rounded-lg bg-white text-slate-950 font-black flex items-center justify-center text-sm shadow">${c}</div>`).join('');
+            document.getElementById('bjPlayerCards').innerHTML = render(bjState.playerCards);
+            document.getElementById('bjDealerCards').innerHTML = render(bjState.dealerCards);
+            document.getElementById('bjPlayerScore').innerText = sumHand(bjState.playerCards);
+            document.getElementById('bjDealerScore').innerText = sumHand(bjState.dealerCards);
+        }
 
         window.startBlackjack = function() {
-            if (bjState.active || !checkCanPlaceBet()) return;
+            if (!checkCanPlaceBet()) return;
             const bet = playerState.currentBet;
             playerState.balance -= bet;
             updateDashboardUI();
 
             playGameSignatureSound('blackjack');
-            bjState = {
-                active: true,
-                bet: bet,
-                playerScore: Math.floor(Math.random() * 6) + 12,
-                dealerScore: Math.floor(Math.random() * 5) + 10
-            };
-            document.getElementById('bjPlayerScore').innerText = bjState.playerScore;
-            document.getElementById('bjDealerScore').innerText = bjState.dealerScore;
+            bjState = { active: true, bet, playerCards: [drawCard(), drawCard()], dealerCards: [drawCard()] };
+            document.getElementById('bjDealBtn').disabled = true;
             document.getElementById('bjHitBtn').disabled = false;
             document.getElementById('bjStandBtn').disabled = false;
-            document.getElementById('bjDealBtn').disabled = true;
+            renderBjHands();
         };
 
         window.bjHit = function() {
             if (!bjState.active) return;
             playGameSignatureSound('blackjack');
-            bjState.playerScore += Math.floor(Math.random() * 5) + 2;
-            document.getElementById('bjPlayerScore').innerText = bjState.playerScore;
-            if (bjState.playerScore > 21) {
-                endBlackjack(false, `Dépassement (${bjState.playerScore})`);
+            bjState.playerCards.push(drawCard());
+            renderBjHands();
+            if (sumHand(bjState.playerCards) > 21) {
+                bjState.active = false;
+                document.getElementById('bjDealBtn').disabled = false;
+                document.getElementById('bjHitBtn').disabled = true;
+                document.getElementById('bjStandBtn').disabled = true;
+                settleGameOutcome('blackjack', 'Blackjack 21', bjState.bet, 0, 'Dépassement de 21');
             }
         };
 
         window.bjStand = function() {
             if (!bjState.active) return;
-            const isWin = Math.random() < 0.50;
-            bjState.dealerScore = isWin
-                ? Math.max(15, bjState.playerScore - 2)
-                : Math.min(21, bjState.playerScore + 1);
-            document.getElementById('bjDealerScore').innerText = bjState.dealerScore;
-            endBlackjack(isWin, `${bjState.playerScore} vs ${bjState.dealerScore}`);
-        };
-
-        function endBlackjack(isWin, reason) {
             bjState.active = false;
+            const pScore = sumHand(bjState.playerCards);
+            while (sumHand(bjState.dealerCards) < 17) bjState.dealerCards.push(drawCard());
+            const dScore = sumHand(bjState.dealerCards);
+            renderBjHands();
+
+            document.getElementById('bjDealBtn').disabled = false;
             document.getElementById('bjHitBtn').disabled = true;
             document.getElementById('bjStandBtn').disabled = true;
-            document.getElementById('bjDealBtn').disabled = false;
-            settleGameOutcome('blackjack', 'Blackjack 21', bjState.bet, isWin ? bjState.bet * 2 : 0, reason);
-        }
+
+            const isWin = dScore > 21 || pScore > dScore || (pScore === dScore && Math.random() < 0.5);
+            const payout = isWin ? bjState.bet * 2 : 0;
+            settleGameOutcome('blackjack', 'Blackjack 21', bjState.bet, payout, `Vous: ${pScore} vs Croupier: ${dScore}`);
+        };
 
         // --- JEU 10 : KENO IMPÉRIAL ---
         let kenoSelected = [3, 7, 14];
-
         function renderKenoGrid() {
             const grid = document.getElementById('kenoGrid');
             if (!grid) return;
             grid.innerHTML = '';
-            for (let i = 1; i <= 20; i++) {
-                const selected = kenoSelected.includes(i);
+            for (let n = 1; n <= 20; n++) {
+                const isSel = kenoSelected.includes(n);
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.innerText = i;
-                btn.onclick = () => toggleKenoNumber(i);
-                btn.className = selected
+                btn.onclick = () => {
+                    if (isSel) kenoSelected = kenoSelected.filter(x => x !== n);
+                    else if (kenoSelected.length < 3) kenoSelected.push(n);
+                    renderKenoGrid();
+                };
+                btn.className = isSel
                     ? "py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs shadow"
                     : "py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-xs hover:border-amber-400";
+                btn.innerText = n;
                 grid.appendChild(btn);
             }
         }
 
-        function toggleKenoNumber(num) {
-            if (kenoSelected.includes(num)) {
-                kenoSelected = kenoSelected.filter(n => n !== num);
-            } else {
-                if (kenoSelected.length >= 3) kenoSelected.shift();
-                kenoSelected.push(num);
-            }
-            renderKenoGrid();
-        }
-
         window.playKeno = function() {
-            if (kenoSelected.length < 3) {
-                showResultBanner("Sélection incomplète", "Veuillez choisir 3 numéros sur la grille.", "lose");
+            if (kenoSelected.length !== 3) {
+                showResultBanner("Sélection incomplète", "Veuillez choisir exactement 3 numéros.", "lose");
                 return;
             }
             if (!checkCanPlaceBet()) return;
@@ -4272,38 +4162,13 @@
 
             playGameSignatureSound('keno');
             const isWin = Math.random() < 0.50;
-            settleGameOutcome('keno', 'Keno Impérial', bet, isWin ? Math.round(bet * 3.5) : 0, isWin ? `Tirage gagnant (${kenoSelected.join(', ')})` : `Numéros non sortis (${kenoSelected.join(', ')})`);
+            let matches = 0;
+            if (isWin) matches = Math.random() < 0.35 ? 3 : 2;
+            const payout = matches === 3 ? Math.round(bet * 3.5) : (matches === 2 ? Math.round(bet * 1.8) : 0);
+            settleGameOutcome('keno', 'Keno Impérial', bet, payout, `${matches} bon(s) numéro(s) trouvé(s)`);
         };
 
-        // --- 9. NAVIGATION PRINCIPALE, FAQ & MISE À JOUR DU TABLEAU DE BORD ---
-        window.openFaqModal = function() {
-            document.getElementById('faqModal').classList.remove('hidden');
-            switchFaqTab('general');
-        };
-
-        window.closeFaqModal = function() {
-            document.getElementById('faqModal').classList.add('hidden');
-        };
-
-        window.switchFaqTab = function(tab) {
-            const genDiv = document.getElementById('faqContent-general');
-            const gamesDiv = document.getElementById('faqContent-games');
-            const genBtn = document.getElementById('faqTab-general');
-            const gamesBtn = document.getElementById('faqTab-games');
-
-            if (tab === 'general') {
-                genDiv.classList.remove('hidden');
-                gamesDiv.classList.add('hidden');
-                genBtn.className = "py-2 rounded-lg bg-amber-500 text-slate-950 transition";
-                gamesBtn.className = "py-2 rounded-lg text-slate-400 hover:text-white transition";
-            } else {
-                gamesDiv.classList.remove('hidden');
-                genDiv.classList.add('hidden');
-                gamesBtn.className = "py-2 rounded-lg bg-amber-500 text-slate-950 transition";
-                genBtn.className = "py-2 rounded-lg text-slate-400 hover:text-white transition";
-            }
-        };
-
+        // --- NAVIGATION & TABLEAU DE BORD ---
         window.switchMainSection = function(sectionName) {
             document.querySelectorAll('.main-section').forEach(sec => sec.classList.add('hidden'));
             const target = document.getElementById(`section-${sectionName}`);
@@ -4317,277 +4182,95 @@
                 activeBtn.className = "main-nav-btn py-2.5 px-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow flex items-center justify-center space-x-1 transition";
             }
 
-            if (sectionName === 'games' && playerState.activeGameId === 'wheel') drawImperialWheel();
-            if (sectionName === 'withdraw') updateWithdrawSelectionSummary();
-            if (sectionName === 'profile') renderActivityFeed();
             if (sectionName === 'referral') {
-                updateDashboardUI();
                 loadCloudPlayersForReferrals().then(() => updateDashboardUI());
+            } else {
+                updateDashboardUI();
             }
         };
 
-        function formatNow() {
-            const now = new Date();
-            return now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR');
-        }
+        window.openFaqModal = function() {
+            document.getElementById('faqModal').classList.remove('hidden');
+        };
+        window.closeFaqModal = function() {
+            document.getElementById('faqModal').classList.add('hidden');
+        };
+        window.switchFaqTab = function(tab) {
+            const genC = document.getElementById('faqContent-general');
+            const gamC = document.getElementById('faqContent-games');
+            const genT = document.getElementById('faqTab-general');
+            const gamT = document.getElementById('faqTab-games');
 
-        function addActivity(item) {
-            playerState.activities.unshift({ ...item, dateStr: formatNow() });
-            persistPlayerState();
-            renderActivityFeed();
-        }
-
-        function updateDashboardUI() {
-            // Double portefeuille : Solde & Cagnotte Bonus (converti selon le pays / $)
-            document.getElementById('headerBalance').innerText = formatCurrency(playerState.balance);
-            document.getElementById('headerBonusBalance').innerText = formatCurrency(playerState.bonusWonAmount);
-            document.getElementById('currentBetDisplay').innerText = formatCurrency(playerState.currentBet);
-            const lobbyBet = document.getElementById('lobbyBetIndicator');
-            if (lobbyBet) lobbyBet.innerText = formatCurrency(playerState.currentBet);
-
-            // Mise à jour des montants rapides de dépôt selon la devise du joueur
-            document.querySelectorAll('.deposit-quick-btn').forEach(btn => {
-                const fcfa = Number(btn.getAttribute('data-fcfa') || 5000);
-                btn.innerText = formatCurrency(fcfa);
-            });
-            const minDepSub = document.getElementById('depositMinSubtitle');
-            if (minDepSub) {
-                minDepSub.innerHTML = `Dépôt minimum : <strong class="text-emerald-400">${formatCurrency(5000)}</strong> • Débloque le jeu & le parrainage`;
-            }
-
-            // Bannière de blocage / révocation si le compte est suspendu par l'administration
-            const blockedOverlay = document.getElementById('accountBlockedOverlay');
-            const blockedReasonEl = document.getElementById('blockedReasonDisplay');
-            const blockedMetaEl = document.getElementById('blockedMetaDisplay');
-            if (blockedOverlay) {
-                if (playerState.isBlocked || ['suspended', 'banned'].includes(playerState.accountStatus)) {
-                    blockedOverlay.classList.remove('hidden');
-                    if (blockedReasonEl && playerState.blockReason) {
-                        blockedReasonEl.innerText = playerState.blockReason;
-                    }
-                    if (blockedMetaEl) {
-                        blockedMetaEl.innerText = `Statut : ${playerState.accountStatus.toUpperCase()} • ${playerState.blockedAt ? 'Date : ' + playerState.blockedAt : ''}`;
-                    }
-                } else {
-                    blockedOverlay.classList.add('hidden');
-                }
-            }
-
-            // Activation & Statut VIP
-            const actBanner = document.getElementById('accountActivationBanner');
-            const actBannerTitle = document.getElementById('activationBannerTitle');
-            const actFeeText = document.getElementById('activationFeeText');
-            const actDot = document.getElementById('headerActivationDot');
-            const tierBadge = document.getElementById('headerAccountTierBadge');
-            const vipSection = document.getElementById('vipUpgradeSection');
-            const vipPriceBadge = document.getElementById('vipPriceBadge');
-            const vipBtn = document.getElementById('upgradeToVipBtn');
-            const tierStatusBadge = document.getElementById('currentTierStatusBadge');
-            const withdrawRuleText = document.getElementById('withdrawRuleText');
-            const withdrawRuleBanner = document.getElementById('withdrawProcessingRuleBanner');
-            const withdrawCondCard = document.getElementById('withdrawConditionsCard');
-            const profileFaqBtn = document.getElementById('profileFaqShortcutBtn');
-            const profileVipBtn = document.getElementById('profileVipOptionsShortcutBtn');
-
-            if (actBannerTitle) actBannerTitle.innerText = `Activation de votre Compte Requise (${formatCurrency(3000)})`;
-            if (actFeeText) actFeeText.innerText = formatCurrency(3000);
-            if (vipPriceBadge) vipPriceBadge.innerText = formatCurrency(50000);
-
-            if (playerState.isActivated) {
-                if (actBanner) actBanner.classList.add('hidden');
-                if (actDot) actDot.className = "inline-block w-2 h-2 rounded-full bg-emerald-400";
-                if (profileFaqBtn) profileFaqBtn.classList.remove('hidden');
+            if (tab === 'general') {
+                genC.classList.remove('hidden');
+                gamC.classList.add('hidden');
+                genT.className = "py-2 rounded-lg bg-amber-500 text-slate-950 transition";
+                gamT.className = "py-2 rounded-lg text-slate-400 hover:text-white transition";
             } else {
-                if (actBanner) actBanner.classList.remove('hidden');
-                if (actDot) actDot.className = "inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-                if (profileFaqBtn) profileFaqBtn.classList.add('hidden');
+                gamC.classList.remove('hidden');
+                genC.classList.add('hidden');
+                gamT.className = "py-2 rounded-lg bg-amber-500 text-slate-950 transition";
+                genT.className = "py-2 rounded-lg text-slate-400 hover:text-white transition";
             }
-
-            // Options Statut VIP / Classique affichées après 1er dépôt ET 1ère demande de retrait
-            const canShowVipAndRules = playerState.isActivated && playerState.hasMadeFirstDeposit && playerState.hasSubmittedFirstWithdraw;
-            if (canShowVipAndRules) {
-                if (vipSection) vipSection.classList.remove('hidden');
-                if (withdrawRuleBanner) withdrawRuleBanner.classList.remove('hidden');
-                if (withdrawCondCard) withdrawCondCard.classList.remove('hidden');
-                if (profileVipBtn) profileVipBtn.classList.remove('hidden');
-            } else {
-                if (vipSection) vipSection.classList.add('hidden');
-                if (withdrawRuleBanner) withdrawRuleBanner.classList.add('hidden');
-                if (withdrawCondCard) withdrawCondCard.classList.add('hidden');
-                if (profileVipBtn) profileVipBtn.classList.add('hidden');
-            }
-
-            if (playerState.isVip) {
-                if (tierBadge) {
-                    tierBadge.innerText = "VIP ÉLITE";
-                    tierBadge.className = "text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 border border-amber-300";
-                }
-                if (tierStatusBadge) tierStatusBadge.innerText = "Statut actif : Membre VIP Élite";
-                if (vipBtn) {
-                    vipBtn.disabled = true;
-                    vipBtn.innerText = "Statut VIP Actif";
-                    vipBtn.className = "w-full py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-display font-black text-[11px] uppercase tracking-wider cursor-not-allowed";
-                }
-                if (withdrawRuleText) {
-                    withdrawRuleText.innerHTML = "Statut <strong>VIP Élite</strong> : vos retraits sont traités de façon <strong>automatique en quelques minutes</strong>.";
-                }
-            } else {
-                if (tierBadge) {
-                    tierBadge.innerText = "CLASSIQUE";
-                    tierBadge.className = "text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700";
-                }
-                if (tierStatusBadge) tierStatusBadge.innerText = "Statut actif : Joueur Classique";
-                if (vipBtn) {
-                    vipBtn.disabled = false;
-                    vipBtn.innerText = `Migrer vers le statut VIP (${formatCurrency(50000)})`;
-                    vipBtn.className = "w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-display font-black text-[11px] uppercase tracking-wider shadow transition";
-                }
-                if (withdrawRuleText) {
-                    withdrawRuleText.innerHTML = "Statut <strong>Classique</strong> : délai de traitement des retraits de <strong>24 heures minimum</strong>.";
-                }
-            }
-
-            // Progression de déblocage du bonus (5% VIP / 15% Classique OU 10 filleuls directs actifs)
-            const bonusCard = document.getElementById('bonusUnlockProgressCard');
-            const unlockStatus = getBonusUnlockStatus();
-            if (bonusCard) {
-                if (unlockStatus.bonusTotal > 0 && playerState.hasMadeFirstDeposit) {
-                    bonusCard.classList.remove('hidden');
-                    const ratioPct = unlockStatus.requiredWinnings > 0
-                        ? Math.min(100, Math.round((unlockStatus.currentProgress / unlockStatus.requiredWinnings) * 100))
-                        : 100;
-                    const displayPct = unlockStatus.isUnlockedByReferrals ? 100 : ratioPct;
-                    document.getElementById('bonusUnlockPercentLabel').innerText = unlockStatus.requiredPercentText;
-                    document.getElementById('bonusUnlockHintPercent').innerText = unlockStatus.requiredPercentText;
-                    document.getElementById('bonusUnlockRatioText').innerText = unlockStatus.isUnlockedByReferrals
-                        ? "DÉBLOQUÉ PAR PARRAINAGE"
-                        : `${formatCurrency(unlockStatus.currentProgress)} / ${formatCurrency(unlockStatus.requiredWinnings)}`;
-                    document.getElementById('bonusUnlockProgressBar').style.width = `${displayPct}%`;
-                    const refProgText = document.getElementById('bonusReferralProgressText');
-                    if (refProgText) {
-                        refProgText.innerText = `${unlockStatus.activeDirects} / 10 filleuls actifs`;
-                    }
-                    document.getElementById('bonusUnlockHintText').innerText = unlockStatus.isTargetReached
-                        ? (unlockStatus.isUnlockedByReferrals
-                            ? "Objectif gratuit atteint (10 filleuls actifs) ! Vous pouvez retirer depuis votre Compte Bonus."
-                            : "Objectif atteint ! Vous pouvez maintenant sélectionner et retirer votre Compte Bonus.")
-                        : `Pour retirer votre Cagnotte Bonus sans dépense supplémentaire, atteignez ${unlockStatus.requiredPercentText} en jeu OU parrainez 10 personnes actives.`;
-                } else {
-                    bonusCard.classList.add('hidden');
-                }
-            }
-
-            // Section Parrainage Multi-Niveaux (10% / 5% / 2% + Objectif 10 filleuls actifs)
-            const refBadge = document.getElementById('referralAccessBadge');
-            const refLocked = document.getElementById('referralLockedView');
-            const refUnlocked = document.getElementById('referralUnlockedView');
-            if (playerState.hasMadeFirstDeposit) {
-                if (refBadge) {
-                    refBadge.innerText = "Actif";
-                    refBadge.className = "text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
-                }
-                if (refLocked) refLocked.classList.add('hidden');
-                if (refUnlocked) refUnlocked.classList.remove('hidden');
-                document.getElementById('myReferralCodeDisplay').innerText = playerState.refCode;
-                const baseUrl = window.location.href.split('?')[0];
-                document.getElementById('myReferralLinkDisplay').innerText = `${baseUrl}?ref=${playerState.refCode}`;
-
-                const db = (Array.isArray(cachedCloudPlayers) && cachedCloudPlayers.length > 0)
-                    ? cachedCloudPlayers
-                    : getVipDatabase();
-                const directList = db.filter(u => (u.referredByCode || u.referredBy || '').toUpperCase() === (playerState.refCode || '').toUpperCase());
-                const activeDirectCount = directList.filter(u => Boolean(u.hasMadeFirstDeposit || Number(u.totalDeposits || 0) >= 5000)).length;
-                const refPct = Math.min(100, Math.round((activeDirectCount / 10) * 100));
-
-                document.getElementById('referralDirectCount').innerText = directList.length;
-                const activeCountEl = document.getElementById('referralActiveCount');
-                if (activeCountEl) activeCountEl.innerText = `${activeDirectCount} / 10`;
-                const goalBadgeEl = document.getElementById('referralGoalCounterBadge');
-                if (goalBadgeEl) goalBadgeEl.innerText = `${activeDirectCount} / 10`;
-                const refBarEl = document.getElementById('referralUnlockProgressBar');
-                if (refBarEl) refBarEl.style.width = `${refPct}%`;
-                document.getElementById('referralTotalEarnings').innerText = formatCurrency(playerState.referralEarnings);
-
-                const listEl = document.getElementById('referralNetworkList');
-                if (listEl) {
-                    if (playerState.referralLogs.length === 0) {
-                        listEl.innerHTML = `<div class="text-center py-5 text-xs text-slate-400 bg-slate-950/60 rounded-xl border border-slate-800">Aucune commission enregistrée pour le moment. Partagez votre lien !</div>`;
-                    } else {
-                        listEl.innerHTML = playerState.referralLogs.map(log => `
-                            <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-xs">
-                                <div>
-                                    <strong class="text-white">${log.fromName}</strong>
-                                    <span class="text-[10px] text-purple-300 block">${log.levelLabel} • ${log.dateStr}</span>
-                                </div>
-                                <strong class="font-display font-bold text-emerald-400">+${formatCurrency(log.amount)}</strong>
-                            </div>
-                        `).join('');
-                    }
-                }
-                computeReferralStats(playerState.refCode, db);
-            } else {
-                if (refBadge) {
-                    refBadge.innerText = "Verrouillé";
-                    refBadge.className = "text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40";
-                }
-                if (refLocked) refLocked.classList.remove('hidden');
-                if (refUnlocked) refUnlocked.classList.add('hidden');
-            }
-
-            // Infos Profil
-            const activeCountry = COUNTRIES_TELECOM_CONFIG[playerState.countryCode] || COUNTRIES_TELECOM_CONFIG.INTL;
-            document.getElementById('headerPlayerBadgeName').innerText = playerState.name;
-            document.getElementById('playerNameDisplay').innerText = playerState.name;
-            document.getElementById('playerIdDisplay').innerText = 'ID: ' + playerState.id;
-            const countryDisp = document.getElementById('playerCountryDisplay');
-            if (countryDisp) countryDisp.innerText = activeCountry.name;
-            document.getElementById('playerPhoneDisplay').innerText = playerState.phone;
-            document.getElementById('playerEmailDisplay').innerText = playerState.email;
-
-            const parts = (playerState.name || 'VIP').split(' ').filter(Boolean);
-            const initials = parts.length >= 2 ? parts[0][0] + parts[1][0] : (parts[0] || 'VP').substring(0, 2);
-            document.getElementById('playerInitials').innerText = initials.toUpperCase();
-
-            document.getElementById('statTotalSpins').innerText = playerState.totalGames;
-            document.getElementById('statTotalWon').innerText = formatCurrency(playerState.totalWonAmount);
-            const rate = playerState.totalGames > 0 ? Math.round((playerState.totalWins / playerState.totalGames) * 100) : 0;
-            document.getElementById('statWinRate').innerText = rate + '%';
-
-            updateWithdrawSelectionSummary();
-            renderActivityFeed();
-        }
+        };
 
         window.filterHistory = function(category) {
             playerState.activeFilter = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.className = "filter-btn py-2 px-2 rounded-xl text-slate-400 hover:text-white transition";
             });
-            const activeBtn = document.getElementById(`filter-${category}`);
-            if (activeBtn) activeBtn.className = "filter-btn py-2 px-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition";
+            const active = document.getElementById(`filter-${category}`);
+            if (active) {
+                active.className = "filter-btn py-2 px-2 rounded-xl bg-amber-500 text-slate-950 font-bold transition";
+            }
             renderActivityFeed();
         };
 
+        function addActivity(entry) {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR');
+            if (/création du compte/i.test(entry.title || '')) {
+                const alreadyHasAccountCreation = (playerState.activities || []).some(a =>
+                    /création du compte/i.test(a.title || a.label || '')
+                );
+                if (alreadyHasAccountCreation) return;
+            }
+            playerState.activities.unshift({
+                ...entry,
+                dateStr
+            });
+            if (playerState.activities.length > 200) playerState.activities.pop();
+            persistPlayerState();
+            renderActivityFeed();
+        }
+
         function formatActivityStatus(item) {
-            const rawTitle = String(item.title || '');
-            const rawSub = String(item.subtitle || item.detail || '');
-            const status = String(item.status || '').toLowerCase();
-            const type = String(item.type || '').toLowerCase();
+            const type = item.eventType || item.type || '';
+            const status = item.status || '';
+            const rawTitle = item.title || item.label || 'Opération';
+            const isInstantSystemEntry = /création du compte|dotation bonus|commission parrainage/i.test(rawTitle) || type === 'account_creation' || type === 'bonus' || type === 'referral';
 
             const cleanTitle = rawTitle
-                .replace(/\s*via\s*(WHATSAPP|TELEGRAM)\b/gi, '')
-                .replace(/\s*-\s*Validé par Admin\b/gi, '')
+                .replace(/\s*Validé(e)?\s*par\s*Admin(istrateur)?/gi, (m, e) => ` Confirmé${e || ''}`)
+                .replace(/\s*par\s*Admin(istrateur)?/gi, '')
+                .replace(/Demande\s*d['’]?\s*Activation/gi, 'Activation de Compte')
                 .trim();
 
-            const cleanSubtitle = rawSub
-                .replace(/\s*•?\s*Validé par Admin\b/gi, '')
-                .replace(/\s*•?\s*En attente admin\b/gi, '')
-                .replace(/\s*•?\s*Via\s*(WHATSAPP|TELEGRAM)\b/gi, '')
-                .replace(/\s*•\s*$/, '')
+            const cleanSubtitle = (item.subtitle || item.detail || '')
+                .replace(/•?\s*Via\s+(WHATSAPP|TELEGRAM)/gi, '')
+                .replace(/•?\s*Confirmé\s+serveur/gi, '')
+                .replace(/•?\s*En\s+attente\s+admin(istrateur)?/gi, '')
+                .replace(/•?\s*Validé(e)?\s*par\s*Admin(istrateur)?/gi, '')
+                .replace(/•?\s*par\s*Admin(istrateur)?/gi, '')
+                .replace(/Canal\s+(WHATSAPP|TELEGRAM)\s*•?/gi, '')
+                .replace(/\s*•\s*•\s*/g, ' • ')
+                .replace(/^•\s*|\s*•$/g, '')
                 .trim();
 
-            let statusBadge = '<span class="text-amber-300 text-xs">⏳ En cours de traitement</span>';
-
-            if (status === 'approved' || item.confirmedByAdmin === true || /validé|confirmé/i.test(rawTitle)) {
+            let statusBadge = '';
+            if (isInstantSystemEntry) {
+                statusBadge = '';
+            } else if (status === 'approved' || item.confirmedByAdmin === true || /validé|confirmé/i.test(rawTitle)) {
                 if (type === 'activation' || /activation/i.test(rawTitle)) {
                     statusBadge = '<span class="text-emerald-400 text-xs font-semibold">✅ Compte activé avec succès</span>';
                 } else if (type === 'vip_upgrade' || /vip/i.test(rawTitle)) {
@@ -4603,55 +4286,284 @@
                 } else {
                     statusBadge = '<span class="text-rose-400 text-xs font-semibold">❌ Opération refusée</span>';
                 }
+            } else {
+                statusBadge = '<span class="text-amber-300 text-xs">⏳ En cours de traitement</span>';
             }
 
             return { cleanTitle, cleanSubtitle, statusBadge };
         }
 
         function renderActivityFeed() {
-            const container = document.getElementById('activityFeedList');
-            const badge = document.getElementById('historyCountBadge');
-            if (!container) return;
+            const listEl = document.getElementById('activityFeedList');
+            const countBadge = document.getElementById('historyCountBadge');
+            if (!listEl) return;
 
-            const filtered = playerState.activities.filter(item => item.category === playerState.activeFilter);
-            const seenKeys = new Set();
-            const deduped = filtered.filter(item => {
-                if (item.title && /Création du Compte Joueur/i.test(item.title)) {
-                    if (seenKeys.has('account_creation')) return false;
-                    seenKeys.add('account_creation');
+            const rawFiltered = (playerState.activities || []).filter(a => a.category === playerState.activeFilter);
+
+            // Déduplication intelligente : garde une seule ligne par référence TX-... (priorité : approved > rejected > pending)
+            const statusRank = (a) => {
+                const s = String(a.status || '');
+                const t = String(a.title || a.label || '');
+                if (s === 'approved' || a.confirmedByAdmin === true || /validé|confirmé/i.test(t)) return 3;
+                if (s === 'rejected' || /refusé/i.test(t)) return 2;
+                return 1;
+            };
+            const seenCreation = { done: false };
+            const byRef = new Map();
+            const filtered = [];
+
+            for (const item of rawFiltered) {
+                const isCreation = /création du compte/i.test(item.title || item.label || '');
+                if (isCreation) {
+                    if (seenCreation.done) continue;
+                    seenCreation.done = true;
+                    filtered.push(item);
+                    continue;
                 }
-                return true;
-            });
-            badge.innerText = `${deduped.length} opération${deduped.length > 1 ? 's' : ''}`;
+                const refMatch = (item.refCode || '').trim() || ((item.detail || item.subtitle || '').match(/TX-\d{5,8}/i) || [])[0];
+                if (refMatch) {
+                    const key = refMatch.toUpperCase();
+                    if (!byRef.has(key)) {
+                        byRef.set(key, item);
+                    } else if (statusRank(item) > statusRank(byRef.get(key))) {
+                        byRef.set(key, item);
+                    }
+                } else {
+                    filtered.push(item);
+                }
+            }
+            const mergedFiltered = [...byRef.values(), ...filtered];
 
-            if (deduped.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-8 text-xs text-slate-500 bg-slate-950/60 rounded-2xl border border-slate-800/80">
-                        Aucune opération enregistrée dans cette catégorie.
-                    </div>`;
+            if (countBadge) {
+                countBadge.innerText = `${mergedFiltered.length} opération${mergedFiltered.length > 1 ? 's' : ''}`;
+            }
+
+            if (mergedFiltered.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Aucune opération dans cette catégorie pour le moment.</div>`;
                 return;
             }
 
-            container.innerHTML = deduped.map(item => {
+            listEl.innerHTML = mergedFiltered.map(item => {
                 const { cleanTitle, cleanSubtitle, statusBadge } = formatActivityStatus(item);
-                const amountText = item.amount > 0 ? `${item.isPositive ? '+' : '-'}${formatCurrency(item.amount)}` : '0';
-                const amountClass = item.isPositive ? 'text-emerald-400' : 'text-rose-400';
-
                 return `
-                    <div class="bg-slate-950/90 border border-slate-800/90 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
-                        <div class="min-w-0">
-                            <h4 class="font-bold text-slate-200 truncate">${cleanTitle}</h4>
-                            <p class="text-[11px] text-slate-400 truncate">${cleanSubtitle}</p>
-                            <div class="mt-0.5">${statusBadge}</div>
-                            <span class="text-[10px] text-slate-500 font-mono block mt-0.5">${item.dateStr || ''}</span>
+                    <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800/90 rounded-2xl p-3 text-xs">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl ${item.isPositive ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'} flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid ${item.isPositive ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down'}"></i>
+                            </div>
+                            <div>
+                                <strong class="text-white block">${cleanTitle}</strong>
+                                <span class="text-[10px] text-slate-400 block">${cleanSubtitle}</span>
+                                ${statusBadge ? `<div class="mt-0.5">${statusBadge}</div>` : ''}
+                                <span class="text-[9px] text-slate-500 font-mono block mt-0.5">${item.dateStr || ''}</span>
+                            </div>
                         </div>
-                        <strong class="font-display font-bold ${amountClass} text-xs sm:text-sm flex-shrink-0">${amountText}</strong>
+                        <strong class="font-display font-bold ${item.isPositive ? 'text-emerald-400' : 'text-rose-400'} whitespace-nowrap ml-2">
+                            ${item.isPositive ? '+' : '-'}${formatCurrency(item.amount || 0)}
+                        </strong>
                     </div>
                 `;
             }).join('');
         }
 
-        // --- 10. MODAL PROFIL, BANNIÈRE RÉSULTAT & CONFETTIS ---
+        function updateDashboardUI() {
+            const cfg = getActiveCountryConfig();
+            document.getElementById('headerBalance').innerText = formatCurrency(playerState.balance);
+            document.getElementById('headerBonusBalance').innerText = formatCurrency(playerState.bonusWonAmount);
+            document.getElementById('headerPlayerBadgeName').innerText = playerState.name;
+
+            const actDot = document.getElementById('headerActivationDot');
+            const tierBadge = document.getElementById('headerAccountTierBadge');
+            if (actDot) {
+                actDot.className = playerState.isBlocked
+                    ? "inline-block w-2 h-2 rounded-full bg-rose-500"
+                    : (playerState.isActivated ? "inline-block w-2 h-2 rounded-full bg-emerald-400" : "inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse");
+            }
+            if (tierBadge) {
+                if (playerState.isBlocked) {
+                    tierBadge.innerText = "BLOQUÉ";
+                    tierBadge.className = "text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white";
+                } else if (playerState.isVip) {
+                    tierBadge.innerText = "VIP ÉLITE";
+                    tierBadge.className = "text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950";
+                } else {
+                    tierBadge.innerText = "CLASSIQUE";
+                    tierBadge.className = "text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700";
+                }
+            }
+
+            const blockedOverlay = document.getElementById('accountBlockedOverlay');
+            if (blockedOverlay) {
+                if (playerState.isBlocked) {
+                    blockedOverlay.classList.remove('hidden');
+                    document.getElementById('blockedReasonDisplay').innerText = playerState.blockReason || "Votre compte a été suspendu par l'administration.";
+                    document.getElementById('blockedMetaDisplay').innerText = `Statut : ${playerState.accountStatus.toUpperCase()} • Date : ${playerState.blockedAt || 'Inconnue'}`;
+                } else {
+                    blockedOverlay.classList.add('hidden');
+                }
+            }
+
+            const actFeeText = document.getElementById('activationFeeText');
+            const actBannerTitle = document.getElementById('activationBannerTitle');
+            const vipPriceBadge = document.getElementById('vipPriceBadge');
+            const depMinSub = document.getElementById('depositMinSubtitle');
+            if (actFeeText) actFeeText.innerText = formatCurrency(3000);
+            if (actBannerTitle) actBannerTitle.innerText = `Activation de votre Compte Requise (${formatCurrency(3000)})`;
+            if (vipPriceBadge) vipPriceBadge.innerText = formatCurrency(50000);
+            if (depMinSub) depMinSub.innerHTML = `Dépôt minimum : <strong class="text-emerald-400">${formatCurrency(5000)}</strong> • Débloque le jeu & le parrainage`;
+
+            document.querySelectorAll('.deposit-quick-btn').forEach(btn => {
+                const fcfa = Number(btn.getAttribute('data-fcfa'));
+                if (fcfa) btn.innerText = formatCurrency(fcfa);
+            });
+
+            const activationBanner = document.getElementById('accountActivationBanner');
+            const vipUpgradeSection = document.getElementById('vipUpgradeSection');
+            const currentTierStatusBadge = document.getElementById('currentTierStatusBadge');
+            const upgradeToVipBtn = document.getElementById('upgradeToVipBtn');
+            const profileFaqBtn = document.getElementById('profileFaqShortcutBtn');
+            const profileVipBtn = document.getElementById('profileVipOptionsShortcutBtn');
+
+            const canShowVipAndFaq = playerState.isActivated && playerState.hasMadeFirstDeposit && playerState.hasSubmittedFirstWithdraw;
+
+            if (playerState.isActivated) {
+                activationBanner.classList.add('hidden');
+            } else {
+                activationBanner.classList.remove('hidden');
+            }
+
+            if (canShowVipAndFaq) {
+                if (vipUpgradeSection) vipUpgradeSection.classList.remove('hidden');
+                if (profileFaqBtn) profileFaqBtn.classList.remove('hidden');
+                if (profileVipBtn) profileVipBtn.classList.remove('hidden');
+                if (playerState.isVip) {
+                    currentTierStatusBadge.innerText = "Statut : VIP Élite Actif";
+                    currentTierStatusBadge.className = "text-[10px] font-bold text-emerald-400";
+                    upgradeToVipBtn.innerText = "Statut VIP Actif";
+                    upgradeToVipBtn.disabled = true;
+                    upgradeToVipBtn.className = "w-full py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-display font-bold text-[11px] uppercase cursor-not-allowed";
+                } else {
+                    currentTierStatusBadge.innerText = "Statut : Classique";
+                    currentTierStatusBadge.className = "text-[10px] font-semibold text-slate-400";
+                    upgradeToVipBtn.innerText = `Migrer vers le Statut VIP (${formatCurrency(50000)})`;
+                    upgradeToVipBtn.disabled = false;
+                    upgradeToVipBtn.className = "w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-display font-black text-[11px] uppercase tracking-wider shadow transition";
+                }
+            } else {
+                if (vipUpgradeSection) vipUpgradeSection.classList.add('hidden');
+                if (profileFaqBtn) profileFaqBtn.classList.add('hidden');
+                if (profileVipBtn) profileVipBtn.classList.add('hidden');
+            }
+
+            const withdrawRuleBanner = document.getElementById('withdrawProcessingRuleBanner');
+            const withdrawConditionsCard = document.getElementById('withdrawConditionsCard');
+            const withdrawRuleText = document.getElementById('withdrawRuleText');
+            if (canShowVipAndFaq) {
+                if (withdrawRuleBanner) withdrawRuleBanner.classList.remove('hidden');
+                if (withdrawConditionsCard) withdrawConditionsCard.classList.remove('hidden');
+                if (withdrawRuleText) {
+                    if (playerState.isVip) {
+                        withdrawRuleText.innerHTML = `Privilège <strong>VIP Élite</strong> actif : vos demandes de retrait sont traitées de façon <strong>automatique en quelques minutes</strong>.`;
+                    } else {
+                        withdrawRuleText.innerHTML = `Statut <strong>Classique</strong> : chaque demande de retrait est traitée dans un délai minimum de <strong>24 heures</strong> (ou migrez vers le VIP).`;
+                    }
+                }
+            } else {
+                if (withdrawRuleBanner) withdrawRuleBanner.classList.add('hidden');
+                if (withdrawConditionsCard) withdrawConditionsCard.classList.add('hidden');
+            }
+
+            const bonusCard = document.getElementById('bonusUnlockProgressCard');
+            if (bonusCard && playerState.bonusWonAmount > 0 && playerState.hasMadeFirstDeposit) {
+                bonusCard.classList.remove('hidden');
+                const status = getBonusUnlockStatus();
+                const pctGame = status.requiredWinnings > 0 ? Math.min(100, Math.round((status.currentProgress / status.requiredWinnings) * 100)) : 100;
+                const pctRef = Math.min(100, Math.round((status.activeDirects / 10) * 100));
+                const bestPct = Math.max(pctGame, pctRef);
+
+                document.getElementById('bonusUnlockPercentLabel').innerText = status.requiredPercentText;
+                document.getElementById('bonusUnlockHintPercent').innerText = status.requiredPercentText;
+                document.getElementById('bonusUnlockRatioText').innerText = `${formatCurrency(status.currentProgress)} / ${formatCurrency(status.requiredWinnings)}`;
+                document.getElementById('bonusUnlockProgressBar').style.width = `${bestPct}%`;
+                document.getElementById('bonusReferralProgressText').innerText = `${status.activeDirects} / 10 filleuls actifs`;
+                document.getElementById('bonusUnlockHintText').innerText = status.isTargetReached
+                    ? (status.isUnlockedByReferrals
+                        ? "Objectif parrainage (10 filleuls actifs) atteint ! Votre Cagnotte Bonus est débloquée gratuitement."
+                        : `Objectif de ${status.requiredPercentText} atteint ! Votre Cagnotte Bonus est maintenant débloquée.`)
+                    : `Débloquez votre Cagnotte Bonus en atteignant ${formatCurrency(status.requiredWinnings)} en jeu (${status.requiredPercentText}) OU gratuitement en parrainant 10 personnes actives.`;
+            } else if (bonusCard) {
+                bonusCard.classList.add('hidden');
+            }
+
+            const refBadge = document.getElementById('referralAccessBadge');
+            const refLocked = document.getElementById('referralLockedView');
+            const refUnlocked = document.getElementById('referralUnlockedView');
+            const activeDirectCount = getActiveDirectReferralsCount();
+            const goalBadge = document.getElementById('referralGoalCounterBadge');
+            const goalBar = document.getElementById('referralUnlockProgressBar');
+
+            if (goalBadge) goalBadge.innerText = `${activeDirectCount} / 10`;
+            if (goalBar) goalBar.style.width = `${Math.min(100, activeDirectCount * 10)}%`;
+
+            if (playerState.hasMadeFirstDeposit) {
+                refBadge.innerText = "Actif";
+                refBadge.className = "text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+                refLocked.classList.add('hidden');
+                refUnlocked.classList.remove('hidden');
+
+                document.getElementById('myReferralCodeDisplay').innerText = playerState.refCode;
+                const baseUrl = window.location.href.split('?')[0];
+                document.getElementById('myReferralLinkDisplay').innerText = `${baseUrl}?ref=${playerState.refCode}`;
+
+                const sourceList = (Array.isArray(cachedCloudPlayers) && cachedCloudPlayers.length > 0)
+                    ? cachedCloudPlayers
+                    : getVipDatabase();
+                computeReferralStats(playerState.refCode, sourceList, currentUserRecord);
+
+                const listEl = document.getElementById('referralNetworkList');
+                if (listEl) {
+                    if (playerState.referralLogs.length > 0) {
+                        listEl.innerHTML = playerState.referralLogs.map(log => `
+                            <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-xs">
+                                <div>
+                                    <strong class="text-white">${log.fromName}</strong>
+                                    <span class="text-[10px] text-purple-300 block">${log.levelLabel} • ${log.dateStr}</span>
+                                </div>
+                                <strong class="font-display font-bold text-emerald-400">+${formatCurrency(log.amount)}</strong>
+                            </div>
+                        `).join('');
+                    } else if (sourceList.filter(p => String(p.referredByCode || p.referredBy || '').toUpperCase() === (playerState.refCode || '').toUpperCase()).length === 0) {
+                        listEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-500">Partagez votre lien pour percevoir 10%, 5% et 2% ou atteindre 10 filleuls actifs.</div>`;
+                    }
+                }
+            } else {
+                refBadge.innerText = "Verrouillé";
+                refBadge.className = "text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40";
+                refLocked.classList.remove('hidden');
+                refUnlocked.classList.add('hidden');
+            }
+
+            updateWithdrawSelectionSummary();
+
+            document.getElementById('playerNameDisplay').innerText = playerState.name;
+            document.getElementById('playerIdDisplay').innerText = `ID: ${playerState.id}`;
+            document.getElementById('playerCountryDisplay').innerText = cfg.name;
+            document.getElementById('playerPhoneDisplay').innerText = playerState.phone;
+            document.getElementById('playerEmailDisplay').innerText = playerState.email;
+            document.getElementById('playerInitials').innerText = (playerState.name || 'VIP').split(' ').map(w => w[0]).join('').slice(0, 2);
+
+            document.getElementById('statTotalSpins').innerText = playerState.totalGames;
+            document.getElementById('statTotalWon').innerText = formatCurrency(playerState.totalWonAmount);
+            const winRate = playerState.totalGames > 0 ? Math.round((playerState.totalWins / playerState.totalGames) * 100) : 0;
+            document.getElementById('statWinRate').innerText = `${winRate}%`;
+
+            document.getElementById('currentBetDisplay').innerText = formatCurrency(playerState.currentBet);
+            const lobbyBet = document.getElementById('lobbyBetIndicator');
+            if (lobbyBet) lobbyBet.innerText = formatCurrency(playerState.currentBet);
+
+            renderActivityFeed();
+        }
+
         window.openEditProfileModal = function() {
             document.getElementById('editNameInput').value = playerState.name;
             document.getElementById('editPhoneInput').value = playerState.phone;
@@ -4671,92 +4583,83 @@
             closeProfileModal();
         };
 
-        let resultTimeout = null;
-        function showResultBanner(title, text, type = 'win') {
+        let resultBannerTimer = null;
+        function showResultBanner(title, text, status) {
             const banner = document.getElementById('resultBanner');
-            const iconBox = document.getElementById('resultBannerIcon');
-            document.getElementById('resultBannerTitle').innerText = title;
-            document.getElementById('resultBannerText').innerText = text;
-            if (type === 'win') {
-                banner.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] glass-panel rounded-2xl p-4 border-2 border-emerald-400 shadow-2xl flex items-center space-x-3";
-                iconBox.className = "w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl flex-shrink-0";
-                iconBox.innerHTML = '<i class="fa-solid fa-trophy"></i>';
-            } else {
-                banner.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] glass-panel rounded-2xl p-4 border-2 border-rose-500 shadow-2xl flex items-center space-x-3";
-                iconBox.className = "w-11 h-11 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl flex-shrink-0";
-                iconBox.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
-            }
-            banner.classList.remove('hidden');
-            if (resultTimeout) clearTimeout(resultTimeout);
-            resultTimeout = setTimeout(() => banner.classList.add('hidden'), 6500);
-        }
+            const titleEl = document.getElementById('resultBannerTitle');
+            const textEl = document.getElementById('resultBannerText');
+            const iconEl = document.getElementById('resultBannerIcon');
 
-        const confettiCanvas = document.getElementById('confettiCanvas');
-        const cCtx = confettiCanvas.getContext('2d');
-        let particles = [];
-        function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
-        window.addEventListener('resize', resizeConfetti);
-        resizeConfetti();
+            titleEl.innerText = title;
+            textEl.innerText = text;
+            banner.classList.remove('hidden');
+
+            if (status === 'win') {
+                banner.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] glass-panel rounded-2xl p-4 border-2 border-emerald-400 shadow-2xl flex items-center space-x-3";
+                titleEl.className = "font-display font-bold text-xs text-emerald-400 uppercase";
+                iconEl.className = "w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl flex-shrink-0";
+                iconEl.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+            } else {
+                banner.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] glass-panel rounded-2xl p-4 border-2 border-rose-500/70 shadow-2xl flex items-center space-x-3";
+                titleEl.className = "font-display font-bold text-xs text-rose-400 uppercase";
+                iconEl.className = "w-11 h-11 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl flex-shrink-0";
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            clearTimeout(resultBannerTimer);
+            resultBannerTimer = setTimeout(() => banner.classList.add('hidden'), 6500);
+        }
 
         function triggerConfetti() {
-            const colors = ['#f59e0b', '#10b981', '#fde68a', '#3b82f6', '#ec4899'];
-            for (let i = 0; i < 65; i++) {
-                particles.push({
-                    x: Math.random() * confettiCanvas.width,
-                    y: -10 - Math.random() * 40,
-                    vx: (Math.random() - 0.5) * 6,
-                    vy: 3 + Math.random() * 5,
-                    size: 4 + Math.random() * 6,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    life: 110 + Math.random() * 40
+            const canvas = document.getElementById('confettiCanvas');
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const ctx = canvas.getContext('2d');
+            const colors = ['#f59e0b', '#fbbf24', '#10b981', '#38bdf8', '#f43f5e'];
+            const pieces = Array.from({ length: 70 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 100,
+                r: 4 + Math.random() * 5,
+                c: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 4,
+                vy: 3 + Math.random() * 5
+            }));
+            let frame = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    ctx.fillStyle = p.c;
+                    ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
                 });
+                frame++;
+                if (frame < 95) requestAnimationFrame(draw);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
-        }
-        function animateConfetti() {
-            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-            particles = particles.filter(p => p.life > 0);
-            particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.life -= 1;
-                cCtx.fillStyle = p.color;
-                cCtx.fillRect(p.x, p.y, p.size, p.size);
-            });
-            requestAnimationFrame(animateConfetti);
-        }
-        animateConfetti();
-
-        // --- 11. INITIALISATION & CAPTURE DU LIEN PARRAIN (?ref=) ---
-        function captureReferralCodeFromUrl() {
-            const params = new URLSearchParams(window.location.search);
-            const refParam = (params.get('ref') || '').trim().toUpperCase();
-            if (!refParam) return;
-            localStorage.setItem('imperial_pending_ref', refParam);
-            const input = document.getElementById('regReferralInput');
-            if (input) input.value = refParam;
+            draw();
         }
 
-        async function bootstrapApplication() {
-            captureReferralCodeFromUrl();
-            refreshHomeCurrencyDisplay();
-            const activeEmail = localStorage.getItem(VIP_ACTIVE_SESSION_KEY);
-            const activePin = localStorage.getItem(VIP_ACTIVE_PIN_KEY) || '';
+        // --- INITIALISATION ---
+        window.addEventListener('DOMContentLoaded', async () => {
             await initFirebaseCloud();
-
+            getVipDatabase();
+            refreshHomeCurrencyDisplay();
+            const pendingRef = localStorage.getItem('imperial_pending_ref');
+            if (pendingRef) {
+                const refInput = document.getElementById('regReferralInput');
+                if (refInput && !refInput.value) refInput.value = pendingRef;
+            }
+            const activeEmail = localStorage.getItem(VIP_ACTIVE_SESSION_KEY);
+            const activePin = localStorage.getItem(VIP_ACTIVE_PIN_KEY);
             if (activeEmail) {
-                const restored = await restoreUserFromCloudFirst(activeEmail, activePin);
+                const restored = await restoreUserFromCloudFirst(activeEmail, activePin || '');
                 if (restored.ok && restored.user) {
                     enterArenaForUser(restored.user);
-                    return;
                 }
             }
-
-            const regCountry = document.getElementById('regCountryInput');
-            if (regCountry) onRegCountryChange(regCountry.value);
-        }
-
-        bootstrapApplication();
+        });
     </script>
 </body>
 </html>
-
